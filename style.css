@@ -190,10 +190,19 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
 /* each paragraph with its picture beside it */
 .pairs { display: grid; gap: 72px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 60px; align-items: start; }
-.pair img { width: 100%; height: auto; }
-.project-foot { margin-top: 130px; border-top: 1px solid var(--black); }
-.project-foot a:not(.pill) { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 0.1em; text-underline-offset: 0.13em; text-decoration-skip-ink: none; transition: color 0.25s; }
-.project-foot a:not(.pill):is(:hover, :focus-visible, :active) { color: var(--blue); }
+.pair > * { min-width: 0; }
+.pair > img { width: 100%; height: auto; }
+/* Reels moving by themselves like the photo strips; both sizes are set so Safari knows them before loading */
+.reels { --h: 520px; overflow: hidden; }
+.reels .track { animation-duration: 80s; }
+.reels .track > div { align-items: flex-start; }
+.reels img { flex: none; width: calc(var(--h) * 0.46); height: var(--h); margin-right: 12px; border-radius: 14px; }
+.curious { margin-top: 130px; padding: 28px 0; border: 1px solid var(--black); border-width: 1px 0; font-size: 26px; font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; }
+.curious a { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 0.1em; text-underline-offset: 0.16em; text-decoration-skip-ink: none; transition: color 0.25s; }
+.pill.back { display: inline-flex; align-items: center; gap: 12px; margin-top: 36px; padding-left: 24px; }
+.back .arrow { width: 0.9em; height: 0.9em; }
+.curious a:is(:hover, :focus-visible, :active) { color: var(--blue); }
+.back:is(:hover, :focus-visible, :active) .arrow { transform: translateX(-5px); }
 
 /* ── ABOUT PAGE ── */
 .intro { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 11vw, 160px); align-items: end; margin-top: 84px; }
@@ -315,7 +324,9 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
   .posts::-webkit-scrollbar { display: none; }
   .posts img { width: 210vw; max-width: none; }
   .pairs { gap: 56px; }
-  .project-foot { margin-top: 88px; }
+  .reels { margin: 0 calc(-1 * var(--pad)); }
+  .curious { margin-top: 88px; padding: 24px 0; font-size: 21px; }
+  .pill.back { margin-top: 28px; padding-left: 20px; }
   .after, .cv-link { flex-direction: column; align-items: flex-start; margin-top: 64px; }
   .intro { grid-template-columns: 1fr; gap: 32px; margin-top: 44px; }
   .intro h2 { font-size: 34px; }
@@ -336,6 +347,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reels { overflow-x: auto; }
   .js .up { opacity: 1; transform: none; }
   .js .statement .w { opacity: 1; }
 }
