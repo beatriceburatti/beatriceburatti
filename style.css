@@ -69,12 +69,12 @@ h1 { font-size: clamp(46px, 7.8vw, 120px); line-height: 1.02; letter-spacing: -0
 }
 
 /* ── TICKER ── */
-.ticker { margin-top: 150px; border: 1px solid var(--black); border-width: 1px 0; overflow: hidden; padding: 20px 0; }
+.ticker { margin-top: 150px; border: 1px solid var(--black); border-width: 1px 0; overflow: hidden; padding: 14px 0; }
 .track { display: flex; width: max-content; animation: slide 32s linear infinite; }
 .track > * { display: flex; align-items: center; flex: none; }
-.ticker li { display: flex; align-items: center; white-space: nowrap; font-size: 56px; font-weight: 500; line-height: 1.2; letter-spacing: -0.035em; }
-.ticker .track { animation-duration: 56s; }
-.ticker .dot { width: 18px; height: 18px; margin: 0 36px; }
+.ticker li { display: flex; align-items: center; white-space: nowrap; font-size: 38px; font-weight: 500; line-height: 1.2; letter-spacing: -0.035em; }
+.ticker .track { animation-duration: 40s; }
+.ticker .dot { width: 12px; height: 12px; margin: 0 26px; }
 @keyframes slide { to { transform: translateX(-50%); } }
 
 /* ── ABOUT TEASER ── */
@@ -205,9 +205,9 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
   .hero { padding-top: 64px; }
   .sub { font-size: 23px; margin-top: 30px; row-gap: 10px; }
   .slot { flex-basis: 100%; }
-  .ticker { margin-top: 64px; padding: 18px 0; }
-  .ticker li { font-size: 32px; }
-  .ticker .dot { width: 12px; height: 12px; margin: 0 24px; }
+  .ticker { margin-top: 64px; padding: 12px 0; }
+  .ticker li { font-size: 24px; }
+  .ticker .dot { width: 9px; height: 9px; margin: 0 18px; }
 
   .teaser { display: block; padding-top: 96px; }
   .teaser .label { margin-bottom: 24px; }
