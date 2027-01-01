@@ -81,7 +81,7 @@ h1 { font-size: clamp(46px, 7.8vw, 120px); line-height: 1.02; letter-spacing: -0
 .teaser { display: grid; grid-template-columns: 244px 1fr; padding-top: 170px; }
 .label { font-size: 14px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
 .statement { font-size: clamp(28px, 3.65vw, 56px); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em; }
-.statement u { text-decoration-color: var(--blue); text-decoration-thickness: 0.1em; text-underline-offset: 0.13em; text-decoration-skip-ink: none; }
+.statement u, .row u { text-decoration-color: var(--blue); text-decoration-thickness: 0.1em; text-underline-offset: 0.13em; text-decoration-skip-ink: none; }
 .js .statement .w { opacity: 0.16; transition: opacity 0.35s; }
 .js .statement .w.on { opacity: 1; }
 .teaser-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-top: 44px; }
@@ -103,20 +103,15 @@ h2.big { font-size: clamp(40px, 5.2vw, 80px); line-height: 1.02; letter-spacing:
 .row .n { font-size: 18px; font-weight: 500; }
 .row h3 { text-wrap: pretty; font-size: 44px; line-height: 1.12; letter-spacing: -0.035em; max-width: 24em; padding-right: 40px; }
 .more { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 40px 0; border-bottom: 1px solid var(--black); font-size: 44px; font-weight: 500; letter-spacing: -0.035em; }
-/* site.js lights one row at a time (.on): dot for number, blue line filling up, arrow turning right */
-.row { position: relative; }
-.row::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 5px; background: var(--blue); transform: scaleX(0); transform-origin: left; }
-.row .n { position: relative; transition: color 0.25s, opacity 0.4s; }
+/* hovered (or tapped) row: dot for number, arrow turning right, the other rows fade */
+.row > * { transition: opacity 0.3s; }
+.row .n { position: relative; transition: color 0.25s, opacity 0.3s; }
 .row .n::before { content: ''; position: absolute; left: 0; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--blue); transform: scale(0); transition: transform 0.35s; }
-.row h3 { transition: opacity 0.4s; }
-.row .arrow { transition: transform 0.35s, opacity 0.4s; }
-.rows.lit .row:not(.on) > * { opacity: 0.35; }
-.row.on .n { color: transparent; }
-.row.on .n::before { transform: none; }
-.row.on .arrow { transform: rotate(45deg); }
-.row.on::after { transform: none; animation: fill 4.5s linear; animation-play-state: paused; }
-.rows.live .row.on::after { animation-play-state: running; }
-@keyframes fill { from { transform: scaleX(0); } }
+.row .arrow { transition: transform 0.35s, opacity 0.3s; }
+.row:is(:hover, :focus-visible, :active) .n { color: transparent; }
+.row:is(:hover, :focus-visible, :active) .n::before { transform: none; }
+.row:is(:hover, :focus-visible, :active) .arrow { transform: rotate(45deg); }
+.rows:has(.row:hover) .row:not(:hover) > * { opacity: 0.35; }
 :is(.teaser, .more) .pill:is(:hover, :focus-visible, :active) { background: var(--blue); border-color: var(--blue); color: var(--white); }
 .more .stop { margin: 0 0.07em 0 0; }
 
