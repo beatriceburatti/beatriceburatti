@@ -57,7 +57,7 @@ h1 { font-size: clamp(46px, 7.8vw, 120px); line-height: 1.02; letter-spacing: -0
 .hero h1, .title-s { font-size: clamp(46px, 6vw, 96px); }
 .hero h1 { text-wrap: wrap; max-width: 9em; } /* three lines at every width */
 .sub { display: flex; flex-wrap: wrap; column-gap: 0.3em; font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; margin-top: 36px; }
-.slot { display: block; height: 1.2em; overflow: hidden; font-weight: 600; }
+.slot { display: block; height: 1.2em; overflow: hidden; font-weight: 600; color: var(--blue); }
 .slot span { display: block; height: 1.2em; animation: slot 9s infinite cubic-bezier(.7,0,.2,1); }
 @keyframes slot {
   0%, 20% { transform: translateY(0); }
@@ -68,8 +68,8 @@ h1 { font-size: clamp(46px, 7.8vw, 120px); line-height: 1.02; letter-spacing: -0
 }
 
 /* ── BADGE: hangs from the top of the page, just left of the menu; under 1180px from the ticker ── */
-main { position: relative; }
-.badge { --w: clamp(230px, 20vw, 310px); --strap: 60px; font-size: calc(var(--w) / 20); width: var(--w); position: absolute; top: -81px; right: calc(var(--pad) + 316px - var(--w) / 2); }
+main { position: relative; --w: clamp(230px, 20vw, 310px); }
+.badge { --strap: 60px; font-size: calc(var(--w) / 20); width: var(--w); position: absolute; top: -81px; right: calc(var(--pad) + 316px - var(--w) / 2); }
 .hang { position: relative; padding-top: calc(var(--strap) + 6.96em); transform-origin: 50% 0; animation: swing 3.2s ease-out 0.3s both; }
 .clip { position: absolute; z-index: 1; left: 6.28em; top: calc(var(--strap) - 10.74em); width: 7.24em; max-width: none; height: auto; }
 .card { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 32.3em; padding: 4.1em 1.5em 1.7em; border-radius: 1.2em; background: linear-gradient(160deg, #fff 55%, #f1f3f7); box-shadow: 0 0 0 1px rgb(20 40 80 / 0.07), 0 0.2em 0.5em rgb(20 40 80 / 0.12), 0 1.2em 2.6em rgb(20 40 80 / 0.18); }
@@ -79,7 +79,13 @@ main { position: relative; }
 .line + .line { margin-top: 0.6em; }
 .line span { display: block; font-size: 0.68em; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray); }
 .line b { display: block; font: 400 1.75em/1 'Gochi Hand', cursive; letter-spacing: 0; white-space: nowrap; }
-@media (min-width: 1181px) { .hero .sub { font-size: clamp(27px, 2.3vw, 32px); } } /* clears the badge */
+@media (min-width: 1181px) {
+  .hero .sub { font-size: clamp(27px, 2.3vw, 32px); } /* clears the badge */
+  /* ticker halfway between the badge and "About me": the badge ends at 1.963 * --w - 21px */
+  .hero { min-height: calc(var(--w) * 1.963 - 21px + 120px); }
+  .hero + .ticker { margin-top: 0; }
+  .ticker ~ .teaser { padding-top: 120px; }
+}
 @keyframes swing { 0% { transform: rotate(5deg); } 25% { transform: rotate(-3deg); } 50% { transform: rotate(1.8deg); } 75% { transform: rotate(-0.8deg); } 100% { transform: none; } }
 @media (max-width: 1180px) {
   .badge { --w: min(270px, 74vw); --strap: 44px; position: relative; top: 0; right: auto; margin: 0 auto; clip-path: inset(0 -80px -80px); }
