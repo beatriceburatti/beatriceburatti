@@ -4,276 +4,129 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VAL: Travel, Share, Live — Beatrice Buratti</title>
+<meta name="description" content="A suitcase that opens into a storage system, with a service to buy it and sell it back. By Beatrice Buratti and team.">
 <meta property="og:title" content="Beatrice Buratti — Design Portfolio">
-<meta property="og:description" content="Multidisciplinary designer based in Milan, focused on graphic design and communication.">
+<meta property="og:description" content="A suitcase that opens into a storage system, with a service to buy it and sell it back. By Beatrice Buratti and team.">
 <meta property="og:image" content="https://beatriceburatti.github.io/beatriceburatti/og-image.png?v=2">
-<meta property="og:url" content="https://beatriceburatti.github.io/beatriceburatti/">
+<meta property="og:url" content="https://beatriceburatti.github.io/beatriceburatti/val.html">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/x-icon" href="favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --black: #0d0d0d;
-    --white: #ffffff;
-    --gray: #999999;
-    --line: #e0e0e0;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--white);
-    color: var(--black);
-    font-family: 'Inter', sans-serif;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 20px 32px;
-    background: var(--white);
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.3s;
-  }
-  nav.scrolled { border-bottom-color: var(--line); }
-  .nav-logo {
-    font-size: 13px; font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--black); text-decoration: none;
-  }
-  .nav-links { display: flex; gap: 32px; list-style: none; }
-  .nav-links a {
-    font-size: 13px; color: var(--black);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--gray); }
-
-  /* ── FOOTER ── */
-  footer {
-    padding: 20px 32px;
-    display: flex; justify-content: space-between;
-    font-size: 11px; color: var(--gray);
-    letter-spacing: 0.02em;
-  }
-
-  /* ── PROJECT STYLES ── */
-  .project-hero {
-    padding: 140px 32px 64px;
-  }
-  .project-title {
-    font-size: clamp(36px, 6vw, 72px);
-    font-weight: 400; letter-spacing: -0.02em;
-    line-height: 1.05; color: var(--black);
-    margin-bottom: 24px;
-  }
-  .project-meta {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 32px;
-    padding: 20px 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 0;
-  }
-  .meta-label {
-    font-size: 10px; color: var(--gray);
-    text-transform: uppercase; letter-spacing: 0.15em;
-    margin-bottom: 8px;
-  }
-  .meta-value { font-size: 13px; color: var(--black); line-height: 1.6; }
-
-  .video-container {
-    width: 100%;
-    height: 100vh;
-    background: #f0f0f0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-  .video-placeholder span {
-    font-size: 12px;
-    color: var(--gray);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .project-section {
-    display: grid;
-    grid-template-columns: 260px 1fr;
-    gap: 0;
-    padding: 64px 32px;
-    align-items: start;
-  }
-  .project-section-label {
-    font-size: 12px; color: var(--gray);
-    padding-top: 4px;
-  }
-  .project-section-text {
-    font-size: 15px; line-height: 1.8; color: var(--black);
-  }
-  .project-section-text p + p { margin-top: 20px; }
-
-  .project-images {
-    padding: 0 32px 64px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-  .project-img {
-    width: 100%;
-    aspect-ratio: 4/3;
-    background: #f0f0f0;
-    overflow: hidden;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .project-placeholder span {
-    font-size: 11px;
-    color: var(--gray);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  @media (max-width: 680px) {
-    .project-hero { padding: 120px 20px 40px; }
-    .project-meta { grid-template-columns: 1fr 1fr; }
-    .project-section { grid-template-columns: 1fr; padding: 40px 20px; gap: 16px; }
-    .project-images { padding: 0 20px 40px; grid-template-columns: 1fr; }
-  }
-  @media (max-width: 680px) { footer { flex-direction: column; gap: 4px; } }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=539a8242">
+<script>document.documentElement.classList.add('js')</script>
+<script src="site.js?v=4720104c" defer></script>
 </head>
 <body>
 
-<nav id="nav">
-  <a href="index.html" class="nav-logo">beatrice buratti</a>
-  <ul class="nav-links">
-    <li><a href="works.html">Selected Works</a></li>
-    <li><a href="about.html">About Me</a></li>
+<nav aria-label="Main">
+  <a href="index.html" class="nav-logo">Beatrice Buratti</a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">
+    <svg width="26" height="18" viewBox="0 0 26 18" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 1h26M0 9h26M0 17h26"/></svg>
+  </button>
+  <ul class="nav-links" id="links">
+    <li><a href="works.html" aria-current="true">Works</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="#contact">Contacts</a></li>
   </ul>
 </nav>
 
-<!-- Hero Video -->
-<div class="video-container">
-  <video autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;">
-    <source src="val-hero.mp4" type="video/mp4">
-  </video>
-</div>
+<main>
+<header class="page-head wrap">
+  <h1 class="title-s">VAL: Travel, Share, Live</h1>
+</header>
 
-<!-- Hero -->
-<div class="project-hero">
-  <h1 class="project-title">VAL: Travel, Share, Live</h1>
-  <div class="project-meta">
-    <div class="meta-block">
-      <div class="meta-label">Category</div>
-      <div class="meta-value">Product and service system<br>Graphic design</div>
+<video class="film full" autoplay loop muted playsinline poster="val-poster.webp" aria-label="Animation of the VAL suitcase opening next to its app">
+  <source src="val-hero.mp4" type="video/mp4">
+</video>
+
+<dl class="facts wrap">
+  <div><dt class="label">Category</dt><dd>Product and service system<br>Graphic design</dd></div>
+  <div><dt class="label">Year</dt><dd>2025</dd></div>
+  <div><dt class="label">Team</dt><dd>B.&nbsp;Buratti, B.&nbsp;Traversa</dd></div>
+  <div><dt class="label">Context</dt><dd>Industrial Design, Die Angewandte<br>Summer Semester 2025, Design Entwurf<br>Professors: S.&nbsp;Diez, E.&nbsp;Fateeva, C.&nbsp;Ruschitzka</dd></div>
+</dl>
+
+<section class="teaser project wrap">
+  <div>
+    <h2 class="label">About the project</h2>
+  </div>
+  <div>
+    <p class="statement">The studio aimed to explore the principles of <u>shared economy</u> and <u>circular design</u> through the development of a product–service system for everyday <span class="last">use<span class="dot stop w" aria-hidden="true"></span></span></p>
+    <div class="pair up">
+      <div>
+        <p>It focused on rethinking ownership, durability, and use in response to contemporary mobility and temporary living.</p>
+        <p>Within this framework, VAL investigates mobility as a permanent condition rather than a temporary phase. By transforming a suitcase into an adaptable storage system, the project addresses the challenge of inhabiting transitional spaces and proposes more flexible and sustainable ways of living.</p>
+      </div>
+      <img src="val-01.webp" width="1200" height="900" alt="The open suitcase seen from above, while being packed with clothes" loading="lazy">
     </div>
-    <div class="meta-block">
-      <div class="meta-label">Year</div>
-      <div class="meta-value">2025</div>
+  </div>
+</section>
+
+<section class="teaser project wrap">
+  <div>
+    <h2 class="label">Concept</h2>
+  </div>
+  <div>
+    <div class="pair up">
+      <div>
+        <p>Starting from the experience as students living abroad for a few months, we encountered the challenges of temporary living: limited space, economic accessibility, lack of storage, and the difficulty of feeling at home in transitional environments.</p>
+        <p>By working with durable, affordable, and recyclable materials, we designed VAL as a modular system redefining the suitcase from a passive container into an active element of living. Its transformable configuration allows the object to open, unfold, and recompose itself, offering storage, organization, and personal expression within temporary spaces. VAL encourages customization and reuse: through its circular product–service model, it extends beyond single ownership through shared circulation.</p>
+      </div>
+      <img src="val-02.webp" width="1200" height="900" alt="The suitcase open and standing in a room, used as shelves" loading="lazy">
     </div>
-    <div class="meta-block">
-      <div class="meta-label">Team</div>
-      <div class="meta-value">B. Buratti, B. Traversa</div>
-    </div>
-    <div class="meta-block" style="grid-column: span 2;">
-      <div class="meta-label">Context</div>
-      <div class="meta-value">Industrial Design, Die Angewandte<br>Summer Semester 2025, Design Entwurf<br>Professors: S. Diez, E. Fateeva, C. Ruschitzka</div>
-    </div>
   </div>
+</section>
+
+<div class="posts" role="group" aria-label="The VAL app, to buy the suitcase and sell it back" tabindex="0">
+  <img src="val-banner.webp" width="1855" height="900" alt="Two phones showing the VAL app: one to buy the suitcase, one to sell it back" loading="lazy">
 </div>
 
-<!-- Description -->
-<div class="project-section" style="padding-top:24px;">
-  <div class="project-section-label">About the project</div>
-  <div class="project-section-text">
-    <p>The studio aimed to explore the principles of shared economy and circular design through the development of a product–service system for everyday use, focusing on rethinking ownership, durability, and use in response to contemporary mobility and temporary living.</p>
-    <p>Within this framework, VAL investigates mobility as a permanent condition rather than a temporary phase. By transforming a suitcase into an adaptable storage system, the project addresses the challenge of inhabiting transitional spaces and proposes more flexible and sustainable ways of living.</p>
-  </div>
+<div class="shots wrap">
+  <video autoplay loop muted playsinline width="1200" height="900" poster="val-03-poster.webp" aria-label="The suitcase opening and filling with shelves and objects">
+        <source src="val-03.mp4" type="video/mp4">
+      </video>
+  <img src="val-04.webp" width="1200" height="900" alt="Details of the suitcase: shelf, handle, lock and label" loading="lazy">
 </div>
 
-<!-- Concept -->
-<div class="project-section" style="padding-top:0;">
-  <div class="project-section-label">Concept</div>
-  <div class="project-section-text">
-    <p>Starting from the experience as students living abroad for a few months, we encountered the challenges of temporary living: limited space, economic accessibility, lack of storage, and the difficulty of feeling at home in transitional environments.</p>
-    <p>By working with durable, affordable, and recyclable materials, we designed VAL as a modular system redefining the suitcase from a passive container into an active element of living. Its transformable configuration allows the object to open, unfold, and recompose itself, offering storage, organization, and personal expression within temporary spaces. VAL encourages customization and reuse: through its circular product–service model, it extends beyond single ownership through shared circulation.</p>
+<div class="wrap">
+  <div class="curious">
+    <p>Curious about more? <a href="https://drive.google.com/file/d/1ZcibT-SRzAutoVr4L7jGqmJ5TWKspkUF/view?usp=drive_link" target="_blank" rel="noopener">View full project PDF</a></p>
+    <p>Full <a href="https://drive.google.com/file/d/1-hI1jggRbHFQm2aWsiOpSghVUYvWDz2R/view?usp=sharing" target="_blank" rel="noopener">project video</a></p>
   </div>
+  <a class="pill back" href="works.html"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M21 12H4M11.5 4.5 4 12l7.5 7.5"/></svg>Back to projects</a>
 </div>
-
-<!-- Banner -->
-<div style="width:100%;height:900px;margin-bottom:64px;overflow:hidden;">
-  <img src="val-banner.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-</div>
-
-<!-- Images -->
-<div class="project-images">
-  <div class="project-img">
-    <img src="val-01.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-  </div>
-  <div class="project-img">
-    <img src="val-02.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-  </div>
-  <div class="project-img">
-    <video autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;">
-      <source src="val-03.mp4" type="video/mp4">
-    </video>
-  </div>
-  <div class="project-img">
-    <img src="val-04.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-  </div>
-</div>
-
-<!-- Links -->
-<div style="padding: 0 32px 64px;">
-  <div style="font-size:22px;color:#0d0d0d;margin-bottom:12px;">Curious about more? <a href="https://drive.google.com/file/d/1ZcibT-SRzAutoVr4L7jGqmJ5TWKspkUF/view?usp=drive_link" target="_blank" style="color:#0d0d0d;text-decoration:underline;text-underline-offset:3px;transition:color 0.2s;" onmouseover="this.style.color='#999'" onmouseout="this.style.color='#0d0d0d'">View full project PDF</a></div>
-  <div style="font-size:22px;color:#0d0d0d;">Full <a href="https://drive.google.com/file/d/1-hI1jggRbHFQm2aWsiOpSghVUYvWDz2R/view?usp=sharing" target="_blank" style="color:#0d0d0d;text-decoration:underline;text-underline-offset:3px;transition:color 0.2s;" onmouseover="this.style.color='#999'" onmouseout="this.style.color='#0d0d0d'">project video</a></div>
-</div>
-
-<!-- Back to Selected Works -->
-<div style="padding: 0 32px 64px;">
-  <a href="works.html" style="display:inline-flex;align-items:center;gap:8px;font-size:22px;color:#0d0d0d;text-decoration:none;transition:color 0.3s ease;" onmouseover="this.style.color='#999';" onmouseout="this.style.color='#0d0d0d';">
-    <svg width="18" height="18" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 6H2M2 6L6 2M2 6L6 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Back to Selected Works
-  </a>
-</div>
-
-<!-- Footer -->
-<footer>
-  <div>© 2027 Beatrice Buratti</div>
-  <div style="display:flex;gap:24px;">
-    <a href="https://www.linkedin.com/in/beatrice-buratti-a484a8244/" target="_blank" style="color:var(--gray);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0d0d0d'" onmouseout="this.style.color='#999'">LinkedIn</a>
-    <a href="mailto:beatrice.buratti.design@gmail.com" style="color:var(--gray);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0d0d0d'" onmouseout="this.style.color='#999'">beatrice.buratti.design@gmail.com</a>
-  </div>
-  <div>Design Portfolio</div>
-</footer>
+</main>
 
 <script>
-  const heroVideo = document.querySelector(".video-container video");
-  if (heroVideo) {
-    heroVideo.style.cursor = "pointer";
-    heroVideo.addEventListener("click", () => {
-      if (heroVideo.paused) { heroVideo.play(); } else { heroVideo.pause(); }
-    });
-  }
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 20);
+  // click or tap a video to pause it; still for people who ask for less motion
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('video').forEach(v => {
+    if (still) { v.autoplay = false; v.pause(); }
+    v.addEventListener('click', () => v.paused ? v.play() : v.pause());
   });
 </script>
+
+<div class="end wrap" id="contact">
+  <h2>Let’s create<br>something together</h2>
+  <div class="touch">
+    <a class="pill" href="mailto:beatrice.buratti.design@gmail.com">Get in touch</a>
+    <a class="top" href="#top" aria-label="Back to top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 21V4M4.5 11.5 12 4l7.5 7.5"/></svg></a>
+  </div>
+  <footer>
+    <span>© 2027 Beatrice Buratti</span>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="works.html" aria-current="true">Works</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="mailto:beatrice.buratti.design@gmail.com">beatrice.buratti.design@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/beatrice-buratti-a484a8244/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </footer>
+</div>
 
 </body>
 </html>
