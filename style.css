@@ -1,4 +1,4 @@
-/* Shared by index.html, works.html and about.html */
+/* Shared by index.html, works.html, about.html and pr-digital.html */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
@@ -177,6 +177,22 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
 .soon p { margin-top: 10px; font-size: 16px; color: var(--gray); }
 .after { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 88px; }
 
+/* ── PROJECT PAGE ── */
+.film { display: block; width: 100%; aspect-ratio: 1406/820; max-height: 92vh; object-fit: cover; margin-top: 84px; background: #eef1f6; cursor: pointer; }
+.facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 32px; margin-top: 84px; }
+.facts dd { margin-top: 14px; }
+.project { padding-top: 130px; }
+.project .teaser-foot { align-items: flex-start; gap: 24px 60px; margin-top: 0; }
+.project .statement + .teaser-foot { margin-top: 44px; }
+.project .teaser-foot div { flex: 1 1 0; }
+.posts { margin-top: 110px; }
+.posts img { width: 100%; height: auto; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 110px; }
+.shots img { width: 100%; height: auto; }
+.project-foot { margin-top: 130px; border-top: 1px solid var(--black); }
+.project-foot a:not(.pill) { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 0.1em; text-underline-offset: 0.13em; text-decoration-skip-ink: none; transition: color 0.25s; }
+.project-foot a:not(.pill):is(:hover, :focus-visible, :active) { color: var(--blue); }
+
 /* ── ABOUT PAGE ── */
 .intro { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 11vw, 160px); align-items: end; margin-top: 84px; }
 .intro h2 { font-size: 46px; letter-spacing: -0.04em; line-height: 1.1; }
@@ -222,6 +238,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
   .teaser { grid-template-columns: 180px 1fr; }
   .teaser-foot { flex-direction: column; align-items: flex-start; }
   .row h3, .more { font-size: 34px; }
+  .project .teaser-foot div { flex: none; }
 }
 
 /* ── MOBILE ── */
@@ -286,6 +303,16 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
   .archive + .works { margin-top: 24px; }
   .works { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
   .work h2 { font-size: 23px; }
+  .film { aspect-ratio: 4/5; margin-top: 44px; }
+  .facts { grid-template-columns: 1fr 1fr; gap: 32px 20px; margin-top: 52px; }
+  .facts dd { margin-top: 10px; font-size: 17px; }
+  .project { padding-top: 88px; }
+  /* posts: wider than the screen, to swipe */
+  .posts { margin-top: 72px; overflow-x: auto; scrollbar-width: none; }
+  .posts::-webkit-scrollbar { display: none; }
+  .posts img { width: 210vw; max-width: none; }
+  .shots { grid-template-columns: 1fr; gap: 16px; margin-top: 72px; }
+  .project-foot { margin-top: 88px; }
   .after, .cv-link { flex-direction: column; align-items: flex-start; margin-top: 64px; }
   .intro { grid-template-columns: 1fr; gap: 32px; margin-top: 44px; }
   .intro h2 { font-size: 34px; }
