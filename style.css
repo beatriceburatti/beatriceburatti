@@ -29,6 +29,9 @@ ul, ol { list-style: none; }
 .hl { position: relative; z-index: 0; white-space: nowrap; color: var(--white); padding: 0 0.07em; margin: 0 0.02em; }
 .hl::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--blue); }
 .dot { display: inline-block; flex: none; width: 1em; height: 1em; border-radius: 50%; background: var(--blue); }
+/* the dot as full stop of a big title; .last keeps it on the line of its word */
+.stop { width: 0.17em; height: 0.17em; margin-left: 0.07em; }
+.last { white-space: nowrap; }
 .pill {
   display: inline-block; flex: none; white-space: nowrap;
   border: 3px solid var(--black); border-radius: 99px;
@@ -54,8 +57,6 @@ h1, h2, h3 { font-weight: 500; text-wrap: balance; }
 h1 { font-size: clamp(46px, 7.8vw, 120px); line-height: 1.02; letter-spacing: -0.045em; margin-left: -0.04em; }
 .hero { padding-top: 104px; }
 .hero h1 { text-wrap: wrap; }
-.hero h1 .last { white-space: nowrap; } /* "& visual designer" and its full stop stay on one line */
-.hero h1 .dot { width: 0.17em; height: 0.17em; margin-left: 0.07em; }
 .sub { display: flex; flex-wrap: wrap; column-gap: 0.3em; font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; margin-top: 36px; }
 .slot { display: block; height: 1.2em; overflow: hidden; font-weight: 600; }
 .slot span { display: block; height: 1.2em; animation: slot 9s infinite cubic-bezier(.7,0,.2,1); }
@@ -72,7 +73,7 @@ h1 { font-size: clamp(46px, 7.8vw, 120px); line-height: 1.02; letter-spacing: -0
 .track { display: flex; width: max-content; animation: slide 32s linear infinite; }
 .track > * { display: flex; align-items: center; flex: none; }
 .ticker li { display: flex; align-items: center; white-space: nowrap; font-size: 56px; font-weight: 500; line-height: 1.2; letter-spacing: -0.035em; }
-.ticker .track { animation-duration: 38s; }
+.ticker .track { animation-duration: 56s; }
 .ticker .dot { width: 34px; height: 34px; margin: 0 42px; }
 @keyframes slide { to { transform: translateX(-50%); } }
 
@@ -130,8 +131,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
 
 /* ── ABOUT PAGE ── */
 .intro { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 11vw, 160px); align-items: end; margin-top: 84px; }
-.intro h2 { display: flex; align-items: center; gap: 0.3em; font-size: 46px; letter-spacing: -0.04em; line-height: 1.1; }
-.intro h2 .dot { width: 0.6em; height: 0.6em; }
+.intro h2 { font-size: 46px; letter-spacing: -0.04em; line-height: 1.1; }
 .intro p { margin-top: 20px; }
 .photo { width: 100%; height: auto; }
 .about-statement { margin-top: 130px; max-width: 24em; }
