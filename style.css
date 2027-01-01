@@ -74,7 +74,7 @@ h1 { font-size: clamp(46px, 7.8vw, 120px); line-height: 1.02; letter-spacing: -0
 .track > * { display: flex; align-items: center; flex: none; }
 .ticker li { display: flex; align-items: center; white-space: nowrap; font-size: 56px; font-weight: 500; line-height: 1.2; letter-spacing: -0.035em; }
 .ticker .track { animation-duration: 56s; }
-.ticker .dot { width: 34px; height: 34px; margin: 0 42px; }
+.ticker .dot { width: 18px; height: 18px; margin: 0 36px; }
 @keyframes slide { to { transform: translateX(-50%); } }
 
 /* ── ABOUT TEASER ── */
@@ -103,6 +103,21 @@ h2.big { font-size: clamp(40px, 5.2vw, 80px); line-height: 1.02; letter-spacing:
 .row .n { font-size: 18px; font-weight: 500; }
 .row h3 { text-wrap: pretty; font-size: 44px; line-height: 1.12; letter-spacing: -0.035em; max-width: 24em; padding-right: 40px; }
 .more { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 40px 0; border-bottom: 1px solid var(--black); font-size: 44px; font-weight: 500; letter-spacing: -0.035em; }
+/* site.js lights one row at a time (.on): dot for number, blue line filling up, arrow turning right */
+.row { position: relative; }
+.row::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 5px; background: var(--blue); transform: scaleX(0); transform-origin: left; }
+.row .n { position: relative; transition: color 0.25s, opacity 0.4s; }
+.row .n::before { content: ''; position: absolute; left: 0; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--blue); transform: scale(0); transition: transform 0.35s; }
+.row h3 { transition: opacity 0.4s; }
+.row .arrow { transition: transform 0.35s, opacity 0.4s; }
+.rows.lit .row:not(.on) > * { opacity: 0.35; }
+.row.on .n { color: transparent; }
+.row.on .n::before { transform: none; }
+.row.on .arrow { transform: rotate(45deg); }
+.row.on::after { transform: none; animation: fill 4.5s linear; animation-play-state: paused; }
+.rows.live .row.on::after { animation-play-state: running; }
+@keyframes fill { from { transform: scaleX(0); } }
+.more .pill:hover, .more .pill:focus-visible, .more .pill:active { background: var(--blue); border-color: var(--blue); color: var(--white); }
 .more .stop { margin: 0 0.07em 0 0; }
 
 /* ── CLOSING ── */
@@ -192,7 +207,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
   .slot { flex-basis: 100%; }
   .ticker { margin-top: 64px; padding: 18px 0; }
   .ticker li { font-size: 32px; }
-  .ticker .dot { width: 24px; height: 24px; margin: 0 32px; }
+  .ticker .dot { width: 12px; height: 12px; margin: 0 24px; }
 
   .teaser { display: block; padding-top: 96px; }
   .teaser .label { margin-bottom: 24px; }
