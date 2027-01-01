@@ -170,10 +170,38 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
 .works.stc-works { row-gap: 24px; }
 .stc-works img { width: 100%; height: auto; }
 .stc-news { grid-column: 1 / -1; }
-.stc-news .sheet { position: relative; border: 1px solid #d5d8de; }
+.stc-news .sheet { position: relative; }
 .stc-news .sheet::after { content: ""; position: absolute; inset: auto 14px 0 0; height: 56px; background: linear-gradient(rgba(255,255,255,0), #fff); pointer-events: none; }
-.stc-news .scroll { height: 620px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--blue) transparent; }
+.stc-news .scroll { height: 600px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--blue) transparent; }
 .stc-news .scroll img { display: block; max-width: 720px; margin: 0 auto; }
+/* Simplified mail window around the newsletter: everything but the open message is decoration */
+.mail { border: 1px solid #d5d8de; border-radius: 10px; overflow: hidden; background: #fff; font-size: 15px; line-height: 1.35; }
+.mail ul { list-style: none; user-select: none; cursor: default; }
+.mail i { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #dcdee2; color: #fff; font: 600 13px/1 Rubik, sans-serif; }
+.mail-bar { display: flex; align-items: center; height: 52px; padding: 0 20px; background: var(--blue); user-select: none; cursor: default; }
+.mail-bar i { width: 18px; height: 18px; border-radius: 0; background: radial-gradient(circle, #fff 1.6px, transparent 2px) 0 0 / 6px 6px; }
+.mail-bar span { width: 300px; margin-left: 152px; padding: 7px 14px; border-radius: 4px; background: rgba(255,255,255,.18); color: #fff; }
+.mail-body { display: grid; grid-template-columns: 190px 290px minmax(0, 1fr); }
+.mail-folders { padding: 20px 0; background: #f4f4f5; }
+.mail-folders li { padding: 11px 20px; border-left: 3px solid transparent; }
+.mail-folders .on { border-color: var(--blue); font-weight: 600; background: #e7e7ea; }
+.mail-folders .new { margin: 0 20px 18px; padding: 10px 0; border: 0; border-radius: 4px; background: var(--blue); color: #fff; font-weight: 500; text-align: center; }
+.mail-list { height: 0; min-height: 100%; overflow: hidden; border-right: 1px solid #e3e4e8; }
+.mail-list li { display: flex; gap: 12px; padding: 18px 16px; border-bottom: 1px solid #ececef; border-left: 3px solid transparent; }
+.mail-list .head { padding: 23px 16px; font-size: 20px; font-weight: 600; }
+.mail-list .on { border-left-color: var(--blue); background: #f4f4f5; }
+.mail-list p, .mail-head p { flex: 1; min-width: 0; }
+.mail-list b, .mail-list span, .mail-head b, .mail-head span { display: block; }
+.mail b { font-weight: 600; }
+.mail span { color: var(--gray); }
+.mail .mail-bar span { color: #fff; }
+.mail .on i, .mail-head i { background: var(--blue); }
+.mail-list s { display: block; height: 8px; margin: 5px 0 9px; border-radius: 4px; background: #e9eaed; }
+.mail-list s:first-child { width: 55%; background: #d6d8dd; }
+.mail-list s:last-child { width: 75%; margin-bottom: 0; }
+.mail-head { display: flex; align-items: center; gap: 14px; padding: 16px 24px; border-bottom: 1px solid #e3e4e8; }
+.mail-head b { font-size: 18px; }
+.mail-head time { color: var(--gray); white-space: nowrap; }
 .archive { margin-top: 150px; }
 .archive + .works { margin-top: 28px; }
 .works { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 24px; margin-top: 56px; }
@@ -263,6 +291,9 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
 /* not enough room beside the text: stories go under it */
 @media (max-width: 1320px) {
   .now-body { flex-direction: column; align-items: flex-start; }
+  .mail-folders { display: none; }
+  .mail-body { grid-template-columns: 260px minmax(0, 1fr); }
+  .mail-bar span { margin-left: 20px; }
   .now-body > div:first-child { width: auto; }
   .now .stories { flex: none; width: 100%; max-width: 780px; margin-left: 0; }
 }
@@ -333,6 +364,14 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
   .stc-logo { display: block; width: 220px; margin-top: 32px; }
   .stc-news .scroll { height: min(420px, 55vh); }
   .stc-news .sheet::after { height: 22px; }
+  .mail { font-size: 14px; }
+  .mail-list { display: none; }
+  .mail-body { display: block; }
+  .mail-bar { height: 40px; padding: 0 14px; }
+  .mail-bar span { width: auto; flex: 1; margin-left: 14px; padding: 3px 10px; }
+  .mail-head { flex-wrap: wrap; gap: 10px; padding: 12px 14px; }
+  .mail-head b { font-size: 16px; }
+  .mail-head time { width: 100%; padding-left: 50px; margin-top: -10px; }
   .now .statement + p { margin-top: 36px; }
   /* stories: a row to swipe, running to the edges of the screen */
   .now .stories { display: flex; width: auto; max-width: none; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); align-self: stretch; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: var(--pad); scrollbar-width: none; }
