@@ -1,4 +1,4 @@
-/* Shared by index.html, works.html, about.html and pr-digital.html */
+/* Shared by index.html, works.html, about.html, pr-digital.html and spazio.html */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
@@ -182,6 +182,8 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
 .facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 32px; margin-top: 84px; }
 .facts dd { margin-top: 14px; }
 .project { padding-top: 130px; }
+.statement a { transition: color 0.25s; }
+.statement a:is(:hover, :focus-visible, :active) { color: var(--blue); }
 .project .teaser-foot { align-items: flex-start; gap: 24px 60px; margin-top: 0; }
 .project .statement + .teaser-foot { margin-top: 44px; }
 .project .teaser-foot div { flex: 1 1 0; }
@@ -192,12 +194,14 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 60px; align-items: start; }
 .pair > * { min-width: 0; }
 .pair > img { width: 100%; height: auto; }
+.pair p + p { margin-top: 20px; }
 /* Reels moving by themselves like the photo strips; both sizes are set so Safari knows them before loading */
 .reels { --h: 520px; overflow: hidden; }
 .reels .track { animation-duration: 80s; }
 .reels .track > div { align-items: flex-start; }
 .reels img { flex: none; width: calc(var(--h) * 0.46); height: var(--h); margin-right: 12px; border-radius: 14px; }
 .curious { margin-top: 130px; padding: 28px 0; border: 1px solid var(--black); border-width: 1px 0; font-size: 26px; font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; }
+.curious p + p { margin-top: 12px; }
 .curious a { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 0.1em; text-underline-offset: 0.16em; text-decoration-skip-ink: none; transition: color 0.25s; }
 .pill.back { display: inline-flex; align-items: center; gap: 12px; margin-top: 36px; padding-left: 24px; }
 .back .arrow { width: 0.9em; height: 0.9em; }
@@ -316,6 +320,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
   .works { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
   .work h2 { font-size: 23px; }
   .film { aspect-ratio: 4/5; margin-top: 44px; }
+  .film.book { aspect-ratio: 1; object-position: 30% 50%; } /* the whole open book stays in view */
   .facts { grid-template-columns: 1fr 1fr; gap: 32px 20px; margin-top: 52px; }
   .facts dd { margin-top: 10px; font-size: 17px; }
   .project { padding-top: 88px; }
