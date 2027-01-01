@@ -167,7 +167,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
 .stc-body { display: flex; align-items: center; justify-content: space-between; gap: 48px; margin-top: 44px; }
 .stc-body p { max-width: 560px; }
 .stc-logo { flex: none; width: clamp(260px, 26vw, 400px); height: auto; }
-.stc-works figcaption { margin-top: 14px; font-size: 16px; color: var(--gray); }
+.works.stc-works { row-gap: 24px; }
 .stc-works img { width: 100%; height: auto; }
 .stc-news { grid-column: 1 / -1; }
 .stc-news .sheet { position: relative; border: 1px solid #d5d8de; }
