@@ -112,12 +112,17 @@ h2.big { font-size: clamp(40px, 5.2vw, 80px); line-height: 1.02; letter-spacing:
 .row:is(:hover, :focus-visible, :active) .arrow { transform: rotate(45deg); }
 .rows:has(.row:hover) .row:not(:hover) > * { opacity: 0.35; }
 :is(.teaser, .more) .pill:is(:hover, :focus-visible, :active) { background: var(--blue); border-color: var(--blue); color: var(--white); }
+.ink { background: var(--black); }
 .more .stop { margin: 0 0.07em 0 0; }
 
 /* ── CLOSING ── */
 .end { background: var(--blue); color: var(--white); margin-top: 160px; padding-top: 170px; }
 .end h2 { font-size: clamp(46px, 6.8vw, 104px); line-height: 1; letter-spacing: -0.045em; margin-left: -0.04em; }
-.touch { margin-top: 72px; }
+.touch { display: flex; justify-content: space-between; align-items: center; margin-top: 72px; }
+.top { display: grid; place-items: center; width: 54px; height: 54px; border: 3px solid var(--white); border-radius: 50%; transition: background 0.25s, color 0.25s; }
+.top svg { width: 24px; height: 24px; transition: transform 0.25s; }
+.top:is(:hover, :focus-visible, :active) { background: var(--white); color: var(--blue); }
+.top:hover svg { transform: translateY(-3px); }
 .end .pill { border-color: var(--white); }
 .end .pill:is(:hover, :focus-visible, :active) { background: var(--white); color: var(--blue); }
 .end a:focus-visible { outline-color: var(--white); }
@@ -204,10 +209,10 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
   .teaser .label { margin-bottom: 24px; }
   .teaser-foot { margin-top: 36px; gap: 32px; }
   .strip { display: none; }
-  .strip-m { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; height: 580px; overflow: hidden; margin-top: 88px; }
+  .strip-m { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; height: min(580px, 145vw); overflow: hidden; margin-top: 88px; }
   .col { animation: rise 36s linear infinite; height: max-content; }
   .col + .col { animation-direction: reverse; }
-  .strip-m img { width: 100%; aspect-ratio: 1/1.25; object-fit: cover; margin-bottom: 10px; }
+  .strip-m img { width: 100%; height: auto; aspect-ratio: 4/3; margin-bottom: 10px; }
   @keyframes rise { to { transform: translateY(-50%); } }
 
   .fields { padding-top: 96px; }
