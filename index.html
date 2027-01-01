@@ -10,97 +10,99 @@
 <meta property="og:image" content="https://beatriceburatti.github.io/beatriceburatti/og-image.png">
 <meta property="og:url" content="https://beatriceburatti.github.io/beatriceburatti/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#114da3">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="site.js" defer></script>
 </head>
 <body>
 
-<nav>
-  <a href="index.html" class="nav-logo">beatrice buratti</a>
-  <ul class="nav-links">
-    <li><a href="index.html#works">Selected Works</a></li>
-    <li><a href="about.html">About Me</a></li>
+<nav aria-label="Main">
+  <a href="index.html" class="nav-logo" aria-current="page">Beatrice Buratti</a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">
+    <svg width="26" height="18" viewBox="0 0 26 18" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 1h26M0 9h26M0 17h26"/></svg>
+  </button>
+  <ul class="nav-links" id="links">
+    <li><a href="works.html">Works</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="#contact">Contacts</a></li>
   </ul>
 </nav>
 
-<header class="band landing">
-  <div class="landing-top">
-    <div>
-      <h1>Beatrice<br>Buratti</h1>
-      <p class="role">Communications &amp; Visual Designer</p>
-    </div>
-    <div class="portrait">
-      <img src="profilo.png" width="1100" height="1100" alt="Portrait of Beatrice Buratti">
-      <img class="hover-photo" src="profilo-hover.png" width="1100" height="1100" alt="">
-    </div>
-  </div>
-  <div class="landing-bottom">
-    <p>Hi! I'm a designer based in Brussels, with a strong focus on social media, video and storytelling.</p>
-    <div class="landing-links">
-      <a href="#works">See my works</a>
-      <a href="about.html">About me</a>
-    </div>
-  </div>
+<main>
+<header class="hero wrap">
+  <h1>Hi! I’m Beatrice, communications &amp; <span class="hl">visual</span> designer<span class="dot" aria-hidden="true"></span></h1>
+  <p class="sub">and this is my portfolio of <span class="slot"><span>social media</span><span>video</span><span>storytelling</span><span>print</span><span>social media</span></span></p>
 </header>
 
-<main id="works">
-<div class="works-head">
-  <h2>Selected Works</h2>
-  <span>2023 – 2026</span>
+<div class="ticker">
+  <div class="track"><ul><li>based in Brussels<span class="dot" aria-hidden="true"></span></li><li>Schuman Trainee<span class="dot" aria-hidden="true"></span></li><li>Concept and Design Unit<span class="dot" aria-hidden="true"></span></li><li>studied in Milan<span class="dot" aria-hidden="true"></span></li><li>semester in Vienna<span class="dot" aria-hidden="true"></span></li></ul><ul aria-hidden="true"><li>based in Brussels<span class="dot" aria-hidden="true"></span></li><li>Schuman Trainee<span class="dot" aria-hidden="true"></span></li><li>Concept and Design Unit<span class="dot" aria-hidden="true"></span></li><li>studied in Milan<span class="dot" aria-hidden="true"></span></li><li>semester in Vienna<span class="dot" aria-hidden="true"></span></li></ul></div>
 </div>
-<div class="works">
-  <a class="work" href="pr-digital.html">
-    <div class="work-img"><img src="pr-digital-cover.png" width="1200" height="900" loading="lazy" alt=""></div>
-    <h3>PR &amp; Digital Communication</h3>
-    <p>Graphic Design, Content Production, Social Media</p>
-  </a>
-  <a class="work" href="spazio.html">
-    <div class="work-img"><img src="spazio-cover.png" width="1200" height="900" loading="lazy" alt=""></div>
-    <h3>Designed Space, Lived Space</h3>
-    <p>Theoretical Research, Editorial Design</p>
-  </a>
-  <a class="work" href="working.html">
-    <div class="work-img"><img src="working-cover.png" width="1200" height="900" loading="lazy" alt=""></div>
-    <h3>Working in a Design Studio</h3>
-    <p>Graphic Design, Content Production, Social Media</p>
-  </a>
-  <a class="work" href="val.html">
-    <div class="work-img"><img src="val-cover.png" width="1200" height="900" loading="lazy" alt=""></div>
-    <h3>VAL: Travel, Share, Live</h3>
-    <p>Product and service system, Graphic design</p>
-  </a>
-  <a class="work" href="courage.html">
-    <div class="work-img"><img src="courage-cover.png" width="1200" height="900" loading="lazy" alt=""></div>
-    <h3>Courage is Trespass</h3>
-    <p>Installation Design, Prototyping, Milan Design Week 2025</p>
-  </a>
-  <a class="work" href="sound-of-sea.html">
-    <div class="work-img"><img src="sound-of-sea-cover.png" width="1200" height="900" loading="lazy" alt=""></div>
-    <h3>Sound of Sea</h3>
-    <p>Installation Design, Ephemeral Design, Prototyping</p>
-  </a>
-</div>
-<p class="archive">Archive: coming soon</p>
-</main>
 
-<section class="contact" id="contact">
-  <h2>Let's get in touch</h2>
-  <ul>
-    <li><a href="mailto:beatrice.buratti.design@gmail.com">beatrice.buratti.design@gmail.com</a></li>
-    <li><a href="https://www.linkedin.com/in/beatrice-buratti-a484a8244/" target="_blank" rel="noopener">LinkedIn</a></li>
-    <li><a href="https://drive.google.com/file/d/1yUPLbRVYnbou8kP5XpQ_HxMJCx9QpZuK/view?usp=sharing" target="_blank" rel="noopener">Download my portfolio</a></li>
-  </ul>
+<section class="teaser wrap">
+  <div>
+    <p class="label">About me</p>
+    <img class="photo" src="beatrice.jpg" width="1085" height="1086" alt="Portrait of Beatrice Buratti in front of a blue European Parliament backdrop">
+  </div>
+  <div>
+    <h2 class="statement">I’m a designer with a strong focus on <u>social media</u>, <u>video</u> and <u>storytelling</u>, working on creative projects end to end across print and digital.</h2>
+    <div class="teaser-foot up">
+      <div>
+        <p>After university I handled social media and events for a non-profit in Milan. Today, as a Schuman Trainee at the European Parliament, I turn institutional messages into clear visuals for citizens in 24 languages.</p>
+        <p>I want to work where communication brings people together, across cultures and borders.</p>
+      </div>
+      <a class="pill" href="about.html">More about me</a>
+    </div>
+  </div>
 </section>
 
-<footer>
-  <span>© 2026 Beatrice Buratti</span>
-  <span>+39 333 772 4470</span>
-  <a href="#">Back to top</a>
-</footer>
+<div class="strip" aria-hidden="true"><div class="track"><div><img src="strip/pr-digital-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/spazio-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/courage-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/working-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/val-02.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/sound-of-sea-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/spazio-02.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/courage-03.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/val-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/pr-digital-02.jpg" width="900" height="675" alt="" loading="lazy"></div><div><img src="strip/pr-digital-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/spazio-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/courage-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/working-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/val-02.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/sound-of-sea-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/spazio-02.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/courage-03.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/val-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/pr-digital-02.jpg" width="900" height="675" alt="" loading="lazy"></div></div></div>
+<div class="strip-m wrap" aria-hidden="true"><div class="col"><img src="strip/pr-digital-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/courage-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/val-02.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/spazio-02.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/val-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/pr-digital-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/courage-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/val-02.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/spazio-02.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/val-01.jpg" width="900" height="675" alt="" loading="lazy"></div><div class="col"><img src="strip/spazio-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/working-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/sound-of-sea-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/courage-03.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/pr-digital-02.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/spazio-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/working-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/sound-of-sea-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/courage-03.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/pr-digital-02.jpg" width="900" height="675" alt="" loading="lazy"></div></div>
+
+<section class="fields wrap">
+  <h2 class="big up">What I love working on</h2>
+  <p class="up">From the first concept to the final assets, on a phone screen, on paper or in a space people can walk into.</p>
+  <div class="rows">
+    <a class="row up" href="pr-digital.html">
+      <span class="n">01</span>
+      <h3>designing <span class="hl">social media</span> content, from editorial plans to reels</h3>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 20 20 4M7 4h13v13"/></svg>
+    </a>
+    <a class="row up" href="spazio.html">
+      <span class="n">02</span>
+      <h3>designing <span class="hl">editorial</span> layouts that turn research into stories</h3>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 20 20 4M7 4h13v13"/></svg>
+    </a>
+    <a class="row up" href="courage.html">
+      <span class="n">03</span>
+      <h3>designing <span class="hl">installations</span> people can experience</h3>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 20 20 4M7 4h13v13"/></svg>
+    </a>
+    <div class="more"><span>…and more</span><a class="pill" href="works.html">See all works</a></div>
+  </div>
+</section>
+</main>
+
+<div class="end wrap" id="contact">
+  <h2>Let’s create<br>something <span>together</span></h2>
+  <div class="touch">
+    <a class="pill" href="mailto:beatrice.buratti.design@gmail.com">Get in touch</a>
+    <span class="dot" aria-hidden="true"></span>
+  </div>
+  <footer>
+    <span>© 2026 Beatrice Buratti &nbsp;-&nbsp; +39 333 772 4470</span>
+    <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="works.html">Works</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="mailto:beatrice.buratti.design@gmail.com">beatrice.buratti.design@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/beatrice-buratti-a484a8244/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </footer>
+</div>
 
 </body>
 </html>
