@@ -4,290 +4,133 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sound of Sea — Beatrice Buratti</title>
+<meta name="description" content="An installation of red pipes that plays the sound of the sea in a Milan metro station. By Beatrice Buratti and team.">
 <meta property="og:title" content="Beatrice Buratti — Design Portfolio">
-<meta property="og:description" content="Multidisciplinary designer based in Milan, focused on graphic design and communication.">
+<meta property="og:description" content="An installation of red pipes that plays the sound of the sea in a Milan metro station. By Beatrice Buratti and team.">
 <meta property="og:image" content="https://beatriceburatti.github.io/beatriceburatti/og-image.png?v=2">
-<meta property="og:url" content="https://beatriceburatti.github.io/beatriceburatti/">
+<meta property="og:url" content="https://beatriceburatti.github.io/beatriceburatti/sound-of-sea.html">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/x-icon" href="favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --black: #0d0d0d;
-    --white: #ffffff;
-    --gray: #999999;
-    --line: #e0e0e0;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--white);
-    color: var(--black);
-    font-family: 'Inter', sans-serif;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 20px 32px;
-    background: var(--white);
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.3s;
-  }
-  nav.scrolled { border-bottom-color: var(--line); }
-  .nav-logo {
-    font-size: 13px; font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--black); text-decoration: none;
-  }
-  .nav-links { display: flex; gap: 32px; list-style: none; }
-  .nav-links a {
-    font-size: 13px; color: var(--black);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--gray); }
-
-  /* ── FOOTER ── */
-  footer {
-    padding: 20px 32px;
-    display: flex; justify-content: space-between;
-    font-size: 11px; color: var(--gray);
-    letter-spacing: 0.02em;
-  }
-
-  /* ── PROJECT STYLES ── */
-  .project-hero {
-    padding: 140px 32px 64px;
-  }
-  .project-title {
-    font-size: clamp(36px, 6vw, 72px);
-    font-weight: 400; letter-spacing: -0.02em;
-    line-height: 1.05; color: var(--black);
-    margin-bottom: 24px;
-  }
-  .project-meta {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 32px;
-    padding: 20px 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 0;
-  }
-  .meta-label {
-    font-size: 10px; color: var(--gray);
-    text-transform: uppercase; letter-spacing: 0.15em;
-    margin-bottom: 8px;
-  }
-  .meta-value { font-size: 13px; color: var(--black); line-height: 1.6; }
-
-  .video-container {
-    width: 100%;
-    height: 100vh;
-    margin-bottom: 0;
-    background: #f0f0f0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-  .video-placeholder span {
-    font-size: 12px;
-    color: var(--gray);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .project-section {
-    display: grid;
-    grid-template-columns: 260px 1fr;
-    gap: 0;
-    padding: 64px 32px;
-    align-items: start;
-  }
-  .project-section-label {
-    font-size: 12px; color: var(--gray);
-    padding-top: 4px;
-  }
-  .project-section-text {
-    font-size: 15px; line-height: 1.8; color: var(--black);
-  }
-  .project-section-text p + p { margin-top: 20px; }
-
-  .project-images {
-    padding: 0 32px 64px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-  .project-img {
-    width: 100%;
-    aspect-ratio: 4/3;
-    background: #f0f0f0;
-    overflow: hidden;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .project-placeholder span {
-    font-size: 11px;
-    color: var(--gray);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .project-nav {
-    display: flex; justify-content: space-between;
-    padding: 40px 32px;
-    border-top: 1px solid var(--line);
-    font-size: 13px;
-  }
-  .project-nav a {
-    color: var(--gray); text-decoration: none;
-    transition: color 0.2s;
-  }
-  .project-nav a:hover { color: var(--black); }
-
-  @media (max-width: 680px) {
-    .project-hero { padding: 120px 20px 40px; }
-    .project-meta { grid-template-columns: 1fr 1fr; }
-    .project-section { grid-template-columns: 1fr; padding: 40px 20px; gap: 16px; }
-    .project-images { padding: 0 20px 40px; grid-template-columns: 1fr; }
-    .project-nav { padding: 32px 20px; }
-  }
-  @media (max-width: 680px) { footer { flex-direction: column; gap: 4px; } }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=539a8242">
+<script>document.documentElement.classList.add('js')</script>
+<script src="site.js?v=4720104c" defer></script>
 </head>
 <body>
 
-<nav id="nav">
-  <a href="index.html" class="nav-logo">beatrice buratti</a>
-  <ul class="nav-links">
-    <li><a href="works.html">Selected Works</a></li>
-    <li><a href="about.html">About Me</a></li>
+<nav aria-label="Main">
+  <a href="index.html" class="nav-logo">Beatrice Buratti</a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">
+    <svg width="26" height="18" viewBox="0 0 26 18" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 1h26M0 9h26M0 17h26"/></svg>
+  </button>
+  <ul class="nav-links" id="links">
+    <li><a href="works.html" aria-current="true">Works</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="#contact">Contacts</a></li>
   </ul>
 </nav>
 
-<!-- Hero Video -->
-<div class="video-container">
-  <video autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;">
-    <source src="sound-of-sea-hero.mp4" type="video/mp4">
-  </video>
-</div>
+<main>
+<header class="page-head wrap">
+  <h1 class="title-s">Sound of Sea</h1>
+</header>
 
-<!-- Hero -->
-<div class="project-hero">
-  <h1 class="project-title">Sound of Sea</h1>
-  <div class="project-meta">
-    <div class="meta-block">
-      <div class="meta-label">Category</div>
-      <div class="meta-value">Installation Design<br>Ephemeral Design<br>Prototyping</div>
+<video class="film wide" autoplay loop muted playsinline poster="sound-of-sea-poster.webp" aria-label="People listening to the installation in the metro station">
+  <source src="sound-of-sea-hero.mp4" type="video/mp4">
+</video>
+
+<dl class="facts wrap">
+  <div><dt class="label">Category</dt><dd>Installation Design<br>Ephemeral Design<br>Prototyping</dd></div>
+  <div><dt class="label">Year</dt><dd>2023/2024</dd></div>
+  <div><dt class="label">Team</dt><dd>B.&nbsp;Buratti, I.&nbsp;Bierwirth<br>V.&nbsp;Gareeva</dd></div>
+  <div><dt class="label">Context</dt><dd>MSc in Interior and Spatial Design, Politecnico di Milano<br>Ephemeral Design Laboratory<br>Professors: A.&nbsp;Barbara, N.&nbsp;Gobini, F.&nbsp;Molteni, P.&nbsp;Scupelli</dd></div>
+</dl>
+
+<section class="teaser project wrap">
+  <div>
+    <h2 class="label">About the project</h2>
+  </div>
+  <div>
+    <p class="statement">The studio aimed to investigate the <u>forms of time</u> through an ephemeral installation in <span class="last">Corvetto<span class="dot stop w" aria-hidden="true"></span></span></p>
+    <div class="pair up">
+      <div>
+        <p>Corvetto is a suburban neighbourhood of Milan characterized by a very fragmented community, vandalism and drug dealing.</p>
+        <p>In our field study we focused on the subway station “Porto di Mare” (“Seaport”), located quite far from the city centre and used only by a fairly small number of people. We created an object that challenges different levels of perception, offering the inhabitants of the neighbourhood a moment of relaxation and detachment from reality but at the same time an opportunity to regain possession of their own spaces.</p>
+      </div>
+      <img src="sound-of-sea-01.webp" width="1200" height="900" alt="The red pipes up close, with a round label reading Listen to the sound of sea" loading="lazy">
     </div>
-    <div class="meta-block">
-      <div class="meta-label">Year</div>
-      <div class="meta-value">2023/2024</div>
+  </div>
+</section>
+
+<section class="teaser project wrap">
+  <div>
+    <h2 class="label">Concept</h2>
+  </div>
+  <div>
+    <div class="pair up">
+      <div>
+        <p>Inspired by the name and history of the place we conceived an auditory installation that looks like a red coral. Made of PVC industrial pipes the structure is easy to carry around and disassemble. People can hear the sound of the sea according to the same acoustic phenomenon of resonation that we get when we put our ears next to seashells.</p>
+        <p>The experience offered to the people of the neighbourhood is individual but at the same time collective. With a little imagination, a person can detach from the reality of the metro station to dive into the depths of the sea, along with other passers-by.</p>
+      </div>
+      <img src="sound-of-sea-02.webp" width="1200" height="900" alt="Two people with an ear to the pipes" loading="lazy">
     </div>
-    <div class="meta-block">
-      <div class="meta-label">Team</div>
-      <div class="meta-value">B. Buratti, I. Bierwirth, V. Gareeva</div>
+  </div>
+</section>
+
+<img class="banner" src="sound-of-sea-banner.webp" width="1920" height="900" alt="The red installation at the foot of the stairs in the Porto di Mare metro station" loading="lazy">
+
+<section class="teaser project wrap">
+  <div>
+    <h2 class="label">Exhibition</h2>
+  </div>
+  <div>
+    <div class="teaser-foot up">
+      <div>
+        <p>On December 7th 2023 we installed our project at Porto di Mare metro station. We spent three hours on site, from 3 to 6 pm, the same time frame we previously analysed in the <a href="https://drive.google.com/file/d/1u6dBhH24DhofRt22jKjyx1QCJF3v6Bao/view?usp=sharing" target="_blank" rel="noopener">cronotope exercise</a>, and the situation confirmed our previous observations: the station is quite empty and isolated.</p>
+      </div>
+      <div>
+        <p>Porto di Mare is located outside the city centre. During peak hours there are few passengers in the station, but between train arrivals, it is often completely empty. The gender ratio of the people present changes during the day; at later hours, most of the people passing are men.</p>
+      </div>
     </div>
-    <div class="meta-block" style="grid-column: span 2;">
-      <div class="meta-label">Context</div>
-      <div class="meta-value">MSc in Interior and Spatial Design, Politecnico di Milano<br>Ephemeral Design Laboratory<br>Professors: A. Barbara, N. Gobini, F. Molteni, P. Scupelli</div>
-    </div>
   </div>
-</div>
+</section>
 
-<!-- Description -->
-<div class="project-section" style="padding-top:24px;">
-  <div class="project-section-label">About the project</div>
-  <div class="project-section-text">
-    <p>The studio aimed to investigate the forms of time through an ephemeral installation in Corvetto, a suburban neighbourhood of Milan characterized by a very fragmented community, vandalism and drug dealing.</p>
-    <p>In our field study we focused on the subway station "Porto di Mare" ("Seaport"), located quite far from the city centre and used only by a fairly small number of people. We created an object that challenges different levels of perception, offering the inhabitants of the neighbourhood a moment of relaxation and detachment from reality but at the same time an opportunity to regain possession of their own spaces.</p>
+<div class="wrap">
+  <div class="curious">
+    <p>Curious about more? Full project video on <a href="https://youtu.be/VQxaZAlni4Q?si=zGsO81tc6-B5jgAZ" target="_blank" rel="noopener">Youtube</a></p>
   </div>
+  <a class="pill back" href="works.html"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M21 12H4M11.5 4.5 4 12l7.5 7.5"/></svg>Back to projects</a>
 </div>
-
-<!-- Concept -->
-<div class="project-section" style="padding-top:0;">
-  <div class="project-section-label">Concept</div>
-  <div class="project-section-text">
-    <p>Inspired by the name and history of the place we conceived an auditory installation that looks like a red coral. Made of PVC industrial pipes the structure is easy to carry around and disassemble. People can hear the sound of the sea according to the same acoustic phenomenon of resonation that we get when we put our ears next to seashells.</p>
-    <p>The experience offered to the people of the neighbourhood is individual but at the same time collective. With a little imagination, a person can detach from the reality of the metro station to dive into the depths of the sea, along with other passers-by.</p>
-  </div>
-</div>
-
-<!-- Exhibition -->
-<div class="project-section" style="padding-top:0;">
-  <div class="project-section-label">Exhibition</div>
-  <div class="project-section-text">
-    <p>On December 7th 2023 we installed our project at Porto di Mare metro station. We spent three hours on site, from 3 to 6 pm, the same time frame we previously analysed in the <a href="https://drive.google.com/file/d/1u6dBhH24DhofRt22jKjyx1QCJF3v6Bao/view?usp=sharing" target="_blank" style="color:#0d0d0d;text-decoration:underline;text-underline-offset:3px;transition:color 0.2s;" onmouseover="this.style.color='#999'" onmouseout="this.style.color='#0d0d0d'">cronotope exercise</a>, and the situation confirmed our previous observations: the station is quite empty and isolated.</p>
-    <p>Porto di Mare is located outside the city centre. During peak hours there are few passengers in the station, but between train arrivals, it is often completely empty. The gender ratio of the people present changes during the day; at later hours, most of the people passing are men.</p>
-  </div>
-</div>
-
-<!-- Banner -->
-<div style="width:100%;height:900px;margin-bottom:64px;overflow:hidden;">
-  <img src="sound-of-sea-banner.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-</div>
-
-<!-- Images -->
-<div class="project-images">
-  <div class="project-img">
-    <img src="sound-of-sea-01.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-  </div>
-  <div class="project-img">
-    <img src="sound-of-sea-02.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-  </div>
-</div>
-
-<!-- Links -->
-<div style="padding: 0 32px 64px;">
-  <div style="font-size:22px;color:#0d0d0d;margin-bottom:12px;">Curious about more? Full project video on <a href="https://youtu.be/VQxaZAlni4Q?si=zGsO81tc6-B5jgAZ" target="_blank" style="color:#0d0d0d;text-decoration:underline;text-underline-offset:3px;transition:color 0.2s;" onmouseover="this.style.color='#999'" onmouseout="this.style.color='#0d0d0d'">Youtube</a></div>
-</div>
-
-<!-- Project Nav -->
-<div style="padding: 40px 32px 64px;">
-  <a href="works.html" style="display:inline-flex;align-items:center;gap:8px;font-size:22px;color:#0d0d0d;text-decoration:none;transition:color 0.3s ease;" onmouseover="this.style.color='#999';" onmouseout="this.style.color='#0d0d0d';">
-    <svg width="18" height="18" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 6H2M2 6L6 2M2 6L6 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Back to Selected Works
-  </a>
-</div>
-
-<!-- Footer -->
-<footer>
-  <div>© 2027 Beatrice Buratti</div>
-  <div style="display:flex;gap:24px;">
-    <a href="https://www.linkedin.com/in/beatrice-buratti-a484a8244/" target="_blank" style="color:var(--gray);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0d0d0d'" onmouseout="this.style.color='#999'">LinkedIn</a>
-    <a href="mailto:beatrice.buratti.design@gmail.com" style="color:var(--gray);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0d0d0d'" onmouseout="this.style.color='#999'">beatrice.buratti.design@gmail.com</a>
-  </div>
-  <div>Design Portfolio</div>
-</footer>
+</main>
 
 <script>
-  const heroVideo = document.querySelector(".video-container video");
-  if (heroVideo) {
-    heroVideo.style.cursor = "pointer";
-    heroVideo.addEventListener("click", () => {
-      if (heroVideo.paused) { heroVideo.play(); } else { heroVideo.pause(); }
-    });
-  }
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 20);
-  });
+  // click or tap the video to pause it; still for people who ask for less motion
+  const film = document.querySelector('.film');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { film.autoplay = false; film.pause(); }
+  film.addEventListener('click', () => film.paused ? film.play() : film.pause());
 </script>
+
+<div class="end wrap" id="contact">
+  <h2>Let’s create<br>something together</h2>
+  <div class="touch">
+    <a class="pill" href="mailto:beatrice.buratti.design@gmail.com">Get in touch</a>
+    <a class="top" href="#top" aria-label="Back to top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 21V4M4.5 11.5 12 4l7.5 7.5"/></svg></a>
+  </div>
+  <footer>
+    <span>© 2027 Beatrice Buratti</span>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="works.html" aria-current="true">Works</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="mailto:beatrice.buratti.design@gmail.com">beatrice.buratti.design@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/beatrice-buratti-a484a8244/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </footer>
+</div>
 
 </body>
 </html>
