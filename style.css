@@ -190,7 +190,13 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
 /* each paragraph with its picture beside it */
 .pairs { display: grid; gap: 72px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 60px; align-items: start; }
-.pair img { width: 100%; height: auto; }
+.pair > * { min-width: 0; }
+.pair > img { width: 100%; height: auto; }
+/* Reels moving by themselves like the photo strips; both sizes are set so Safari knows them before loading */
+.reels { --h: 520px; overflow: hidden; }
+.reels .track { animation-duration: 80s; }
+.reels .track > div { align-items: flex-start; }
+.reels img { flex: none; width: calc(var(--h) * 0.46); height: var(--h); margin-right: 12px; border-radius: 14px; }
 .project-foot { margin-top: 130px; border-top: 1px solid var(--black); }
 .project-foot a:not(.pill) { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 0.1em; text-underline-offset: 0.13em; text-decoration-skip-ink: none; transition: color 0.25s; }
 .project-foot a:not(.pill):is(:hover, :focus-visible, :active) { color: var(--blue); }
@@ -315,6 +321,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
   .posts::-webkit-scrollbar { display: none; }
   .posts img { width: 210vw; max-width: none; }
   .pairs { gap: 56px; }
+  .reels { margin: 0 calc(-1 * var(--pad)); }
   .project-foot { margin-top: 88px; }
   .after, .cv-link { flex-direction: column; align-items: flex-start; margin-top: 64px; }
   .intro { grid-template-columns: 1fr; gap: 32px; margin-top: 44px; }
@@ -336,6 +343,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reels { overflow-x: auto; }
   .js .up { opacity: 1; transform: none; }
   .js .statement .w { opacity: 1; }
 }
