@@ -3,267 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PR & Digital Communication — Beatrice Buratti</title>
+<title>PR &amp; Digital Communication — Beatrice Buratti</title>
+<meta name="description" content="Social media, content and communication strategy for the non-profit Giacimenti Urbani, by Beatrice Buratti.">
 <meta property="og:title" content="Beatrice Buratti — Design Portfolio">
-<meta property="og:description" content="Multidisciplinary designer based in Milan, focused on graphic design and communication.">
+<meta property="og:description" content="Social media, content and communication strategy for the non-profit Giacimenti Urbani, by Beatrice Buratti.">
 <meta property="og:image" content="https://beatriceburatti.github.io/beatriceburatti/og-image.png?v=2">
-<meta property="og:url" content="https://beatriceburatti.github.io/beatriceburatti/">
+<meta property="og:url" content="https://beatriceburatti.github.io/beatriceburatti/pr-digital.html">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/x-icon" href="favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --black: #0d0d0d;
-    --white: #ffffff;
-    --gray: #999999;
-    --line: #e0e0e0;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--white);
-    color: var(--black);
-    font-family: 'Inter', sans-serif;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 20px 32px;
-    background: var(--white);
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.3s;
-  }
-  nav.scrolled { border-bottom-color: var(--line); }
-  .nav-logo {
-    font-size: 13px; font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--black); text-decoration: none;
-  }
-  .nav-links { display: flex; gap: 32px; list-style: none; }
-  .nav-links a {
-    font-size: 13px; color: var(--black);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--gray); }
-
-  /* ── FOOTER ── */
-  footer {
-    padding: 20px 32px;
-    display: flex; justify-content: space-between;
-    font-size: 11px; color: var(--gray);
-    letter-spacing: 0.02em;
-  }
-
-  /* ── PROJECT STYLES ── */
-  .project-hero {
-    padding: 140px 32px 64px;
-  }
-  .project-title {
-    font-size: clamp(36px, 6vw, 72px);
-    font-weight: 400; letter-spacing: -0.02em;
-    line-height: 1.05; color: var(--black);
-    margin-bottom: 24px;
-  }
-  .project-meta {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 32px;
-    padding: 20px 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 0;
-  }
-  .meta-label {
-    font-size: 10px; color: var(--gray);
-    text-transform: uppercase; letter-spacing: 0.15em;
-    margin-bottom: 8px;
-  }
-  .meta-value { font-size: 13px; color: var(--black); line-height: 1.6; }
-
-  .video-container {
-    width: 100%;
-    height: 100vh;
-    background: #f0f0f0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-  .video-placeholder span {
-    font-size: 12px;
-    color: var(--gray);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .project-section {
-    display: grid;
-    grid-template-columns: 260px 1fr;
-    gap: 0;
-    padding: 64px 32px;
-    align-items: start;
-  }
-  .project-section-label {
-    font-size: 12px; color: var(--gray);
-    padding-top: 4px;
-  }
-  .project-section-text {
-    font-size: 15px; line-height: 1.8; color: var(--black);
-  }
-  .project-section-text p + p { margin-top: 20px; }
-
-  .project-images {
-    padding: 0 32px 64px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-  .project-img {
-    width: 100%;
-    aspect-ratio: 4/3;
-    background: #f0f0f0;
-    overflow: hidden;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .project-placeholder span {
-    font-size: 11px;
-    color: var(--gray);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  @media (max-width: 680px) {
-    .project-hero { padding: 120px 20px 40px; }
-    .project-meta { grid-template-columns: 1fr 1fr; }
-    .project-section { grid-template-columns: 1fr; padding: 40px 20px; gap: 16px; }
-    .project-images { padding: 0 20px 40px; grid-template-columns: 1fr; }
-  }
-  @media (max-width: 680px) { footer { flex-direction: column; gap: 4px; } }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1e727fba">
+<script>document.documentElement.classList.add('js')</script>
+<script src="site.js?v=4720104c" defer></script>
 </head>
 <body>
 
-<nav id="nav">
-  <a href="index.html" class="nav-logo">beatrice buratti</a>
-  <ul class="nav-links">
-    <li><a href="works.html">Selected Works</a></li>
-    <li><a href="about.html">About Me</a></li>
+<nav aria-label="Main">
+  <a href="index.html" class="nav-logo">Beatrice Buratti</a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">
+    <svg width="26" height="18" viewBox="0 0 26 18" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 1h26M0 9h26M0 17h26"/></svg>
+  </button>
+  <ul class="nav-links" id="links">
+    <li><a href="works.html" aria-current="true">Works</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="#contact">Contacts</a></li>
   </ul>
 </nav>
 
-<!-- Hero Video -->
-<div class="video-container">
-  <video autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;">
-    <source src="pr-digital-hero.mp4" type="video/mp4">
-  </video>
-</div>
+<main>
+<header class="page-head wrap">
+  <h1 class="title-s">PR &amp; Digital Communication</h1>
+</header>
 
-<!-- Hero -->
-<div class="project-hero">
-  <h1 class="project-title">PR & Digital Communication</h1>
-  <div class="project-meta">
-    <div class="meta-block">
-      <div class="meta-label">Category</div>
-      <div class="meta-value">Graphic Design<br>Content Production<br>Social Media</div>
+<video class="film" autoplay loop muted playsinline poster="pr-digital-poster.webp" aria-label="Scrolling through the Instagram feed of Giacimenti Urbani">
+  <source src="pr-digital-hero.mp4" type="video/mp4">
+</video>
+
+<dl class="facts wrap">
+  <div><dt class="label">Category</dt><dd>Graphic Design<br>Content Production<br>Social Media</dd></div>
+  <div><dt class="label">Year</dt><dd>2026<br>Ongoing</dd></div>
+  <div><dt class="label">Role</dt><dd>Communications &amp;<br>Events Assistant</dd></div>
+  <div><dt class="label">Context</dt><dd>Giacimenti Urbani<br>May 2026 – Present</dd></div>
+</dl>
+
+<section class="teaser project wrap">
+  <div>
+    <h2 class="label">About the project</h2>
+  </div>
+  <div>
+    <p class="statement">Working at Giacimenti Urbani means being part of a non-profit organisation that promotes <u>environmental sustainability</u> and <u>circular economy</u> through cultural initiatives and community <span class="last">engagement<span class="dot stop w" aria-hidden="true"></span></span></p>
+    <div class="teaser-foot up">
+      <div>
+        <p>Since May 2026 I have been contributing to its digital transformation, bringing my perspective as a Gen Z user to reshape how the association communicates online, with a focus on reaching new and younger audiences.</p>
+      </div>
     </div>
-    <div class="meta-block">
-      <div class="meta-label">Year</div>
-      <div class="meta-value">2026<br>Ongoing</div>
+  </div>
+</section>
+
+<section class="teaser project wrap">
+  <div>
+    <h2 class="label">Activities &amp; skills</h2>
+  </div>
+  <div class="teaser-foot up">
+    <div>
+      <p>My main activities focus on managing the association’s digital presence across Facebook and Instagram, defining comprehensive communication strategies, and producing content and copy to support the non-profit organization’s digital transformation. I am also responsible for curating and updating the official WordPress website by publishing articles, news, and event updates, while actively assisting in public relations and on-site event coordination.</p>
     </div>
-    <div class="meta-block">
-      <div class="meta-label">Role</div>
-      <div class="meta-value">Communications &<br>Events Assistant</div>
-    </div>
-    <div class="meta-block" style="grid-column: span 2;">
-      <div class="meta-label">Context</div>
-      <div class="meta-value">Giacimenti Urbani <br>May 2026 – Present</div>
+    <div>
+      <p>My approach has been hands-on from the start: I maintained a consistent daily presence, transitioned our content from a square format to 4:5 vertical to better match how people scroll, and introduced Reels featuring members who speak directly about our initiatives. Highlighting real people, rather than just graphics, makes our content feel spontaneous and authentic, which I believe is the most effective way to build trust. To reach a wider audience and raise awareness around sustainability and community events, I also started producing carousels specifically designed to engage those who are not yet familiar with Giacimenti Urbani.</p>
     </div>
   </div>
+</section>
+
+<div class="posts" role="group" aria-label="Instagram posts for Giacimenti Urbani" tabindex="0">
+  <img src="pr-digital-posts.webp" width="1800" height="690" alt="Five Instagram posts designed for Giacimenti Urbani, about events, workshops and circular economy" loading="lazy">
 </div>
 
-<!-- Description -->
-<div class="project-section" style="padding-top:24px;">
-  <div class="project-section-label">About the project</div>
-  <div class="project-section-text">
-    <p>Working at Giacimenti Urbani means being part of a non-profit organisation that promotes environmental sustainability and circular economy through cultural initiatives and community engagement. Since May 2026 I have been contributing to its digital transformation, bringing my perspective as a Gen Z user to reshape how the association communicates online, with a focus on reaching new and younger audiences.</p>
+<div class="shots wrap">
+  <img class="up" src="pr-digital-01.webp" width="1200" height="900" alt="Four Reels shown on phones, with members of the association speaking and workshop scenes" loading="lazy">
+  <img class="up" src="pr-digital-02.webp" width="1200" height="900" alt="Three slides of a carousel about the 5x1000 donation, over a phone" loading="lazy">
+</div>
+
+<div class="wrap">
+  <div class="more project-foot">
+    <p>Curious about more? Check <a href="https://www.instagram.com/giacimenti.urbani/" target="_blank" rel="noopener">Giacimenti Urbani’s Instagram page</a></p>
+    <a class="pill" href="works.html">Back to Selected Works</a>
   </div>
 </div>
-
-<!-- Activities -->
-<div class="project-section" style="padding-top:0;">
-  <div class="project-section-label">Activities & skills</div>
-  <div class="project-section-text">
-    <p>My main activities focus on managing the association's digital presence across Facebook and Instagram, defining comprehensive communication strategies, and producing content and copy to support the non-profit organization's digital transformation. I am also responsible for curating and updating the official WordPress website by publishing articles, news, and event updates, while actively assisting in public relations and on-site event coordination.</p>
-    <p>My approach has been hands-on from the start: I maintained a consistent daily presence, transitioned our content from a square format to 4:5 vertical to better match how people scroll, and introduced Reels featuring members who speak directly about our initiatives. Highlighting real people, rather than just graphics, makes our content feel spontaneous and authentic, which I believe is the most effective way to build trust. To reach a wider audience and raise awareness around sustainability and community events, I also started producing carousels specifically designed to engage those who are not yet familiar with Giacimenti Urbani.</p>
-  </div>
-</div>
-
-<!-- Banner -->
-<div style="width:100%;margin-bottom:64px;">
-  <img src="pr-digital-banner.png" style="width:100%;height:auto;display:block;">
-</div>
-
-<!-- Images -->
-<div class="project-images">
-  <div class="project-img">
-    <img src="pr-digital-01.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-  </div>
-  <div class="project-img">
-    <img src="pr-digital-02.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-  </div>
-</div>
-
-<!-- Links -->
-<div style="padding: 0 32px 64px;">
-  <div style="font-size:22px;color:#0d0d0d;margin-bottom:12px;">Curious about more? Check <a href="https://www.instagram.com/giacimenti.urbani/" target="_blank" style="color:#0d0d0d;text-decoration:underline;text-underline-offset:3px;transition:color 0.2s;" onmouseover="this.style.color='#999'" onmouseout="this.style.color='#0d0d0d'">Giacimenti Urbani's Instagram page</a></div>
-</div>
-
-<!-- Back to Selected Works -->
-<div style="padding: 0 32px 64px;">
-  <a href="works.html" style="display:inline-flex;align-items:center;gap:8px;font-size:22px;color:#0d0d0d;text-decoration:none;transition:color 0.3s ease;" onmouseover="this.style.color='#999';" onmouseout="this.style.color='#0d0d0d';">
-    <svg width="18" height="18" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 6H2M2 6L6 2M2 6L6 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Back to Selected Works
-  </a>
-</div>
-
-<!-- Footer -->
-<footer>
-  <div>© 2027 Beatrice Buratti</div>
-  <div style="display:flex;gap:24px;">
-    <a href="https://www.linkedin.com/in/beatrice-buratti-a484a8244/" target="_blank" style="color:var(--gray);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0d0d0d'" onmouseout="this.style.color='#999'">LinkedIn</a>
-    <a href="mailto:beatrice.buratti.design@gmail.com" style="color:var(--gray);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0d0d0d'" onmouseout="this.style.color='#999'">beatrice.buratti.design@gmail.com</a>
-  </div>
-  <div>Design Portfolio</div>
-</footer>
+</main>
 
 <script>
-  const heroVideo = document.querySelector(".video-container video");
-  if (heroVideo) {
-    heroVideo.style.cursor = "pointer";
-    heroVideo.addEventListener("click", () => {
-      if (heroVideo.paused) { heroVideo.play(); } else { heroVideo.pause(); }
-    });
-  }
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 20);
-  });
+  // click or tap the video to pause it; still for people who ask for less motion
+  const film = document.querySelector('.film');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { film.autoplay = false; film.pause(); }
+  film.addEventListener('click', () => film.paused ? film.play() : film.pause());
 </script>
+
+<div class="end wrap" id="contact">
+  <h2>Let’s create<br>something together</h2>
+  <div class="touch">
+    <a class="pill" href="mailto:beatrice.buratti.design@gmail.com">Get in touch</a>
+    <a class="top" href="#top" aria-label="Back to top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 21V4M4.5 11.5 12 4l7.5 7.5"/></svg></a>
+  </div>
+  <footer>
+    <span>© 2027 Beatrice Buratti</span>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="works.html" aria-current="true">Works</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="mailto:beatrice.buratti.design@gmail.com">beatrice.buratti.design@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/beatrice-buratti-a484a8244/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </footer>
+</div>
 
 </body>
 </html>
