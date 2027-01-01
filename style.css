@@ -93,6 +93,9 @@ h1 { font-size: clamp(46px, 7.8vw, 120px); line-height: 1.02; letter-spacing: -0
 .strip .track { animation-duration: 60s; }
 .strip img { width: 450px; height: 300px; object-fit: cover; margin-right: 16px; }
 .strip-m { display: none; }
+/* mostly upright photos: each keeps its own shape, nothing cropped */
+.strip.tall .track { animation-duration: 110s; }
+.strip.tall img { width: auto; height: 440px; }
 
 /* ── WHAT I DO ── */
 .fields { padding-top: 170px; }
@@ -135,8 +138,6 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
 .now { padding-top: 120px; }
 .archive { margin-top: 150px; }
 .archive + .works { margin-top: 28px; }
-/* draft only: boxes standing in for the photos */
-.ph { display: grid; place-items: center; flex: none; width: 450px; height: 300px; margin-right: 16px; background: #dfe5ef; color: var(--gray); font-size: 18px; }
 .works { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 24px; margin-top: 56px; }
 .work-img { aspect-ratio: 3/2; overflow: hidden; background: #eef1f6; }
 .work-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
@@ -218,6 +219,8 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
   .col { animation: rise 36s linear infinite; height: max-content; }
   .col + .col { animation-direction: reverse; }
   .strip-m img { width: 100%; height: auto; aspect-ratio: 4/3; margin-bottom: 10px; }
+  .strip-m.tall .col { animation-duration: 64s; }
+  .strip-m.tall img { aspect-ratio: auto; }
   @keyframes rise { to { transform: translateY(-50%); } }
 
   .fields { padding-top: 96px; }
@@ -239,7 +242,6 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
   .now { padding-top: 72px; }
   .archive { margin-top: 88px; }
   .archive + .works { margin-top: 24px; }
-  .ph { width: 100%; height: auto; aspect-ratio: 4/3; margin: 0 0 10px; }
   .works { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
   .work h2 { font-size: 23px; }
   .after, .cv-link { flex-direction: column; align-items: flex-start; margin-top: 64px; }
