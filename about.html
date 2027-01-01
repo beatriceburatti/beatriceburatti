@@ -4,576 +4,242 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Beatrice Buratti — About</title>
+<meta name="description" content="Communications and visual designer based in Brussels, focused on social media, video and storytelling.">
 <meta property="og:title" content="Beatrice Buratti — Design Portfolio">
-<meta property="og:description" content="Multidisciplinary designer based in Milan, focused on graphic design and communication.">
+<meta property="og:description" content="Communications and visual designer based in Brussels, focused on social media, video and storytelling.">
 <meta property="og:image" content="https://beatriceburatti.github.io/beatriceburatti/og-image.png">
-<meta property="og:url" content="https://beatriceburatti.github.io/beatriceburatti/">
+<meta property="og:url" content="https://beatriceburatti.github.io/beatriceburatti/about.html">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#114da3">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --black: #0d0d0d;
-    --white: #ffffff;
-    --gray: #999999;
-    --line: #e0e0e0;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--white);
-    color: var(--black);
-    font-family: 'Inter', sans-serif;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 20px 32px;
-    background: var(--white);
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.3s;
-  }
-  nav.scrolled { border-bottom-color: var(--line); }
-  .nav-logo {
-    font-size: 13px; font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--black); text-decoration: none;
-  }
-  .nav-links { display: flex; gap: 32px; list-style: none; }
-  .nav-links a {
-    font-size: 13px; color: var(--black);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--gray); }
-
-  /* ── HERO ── */
-  #hero {
-    padding: 160px 32px 100px;
-    text-align: center;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-  .hero-headline {
-    font-size: clamp(32px, 5vw, 56px);
-    font-weight: 400;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    color: var(--black);
-  }
-  .hero-headline .muted { color: var(--gray); }
-
-  /* ── DIVIDER ── */
-  .divider { border: none; margin: 0 32px; }
-
-  /* ── ABOUT BLOCK (photo + text) ── */
-  #about {
-    display: grid;
-    grid-template-columns: 1fr 260px 1fr;
-    gap: 0;
-    padding: 0;
-    align-items: stretch;
-    margin: 0 32px;
-  }
-  .about-photo {
-    grid-column: 1 / 2;
-    grid-row: 1 / 2;
-    width: 100%;
-    padding-right: 32px;
-    position: relative;
-  }
-  .about-photo img.main-photo {
-    width: 100%;
-    display: block;
-    object-fit: cover;
-    position: relative;
-    z-index: 1;
-  }
-  .about-photo img.hover-photo {
-    position: absolute;
-    top: -12px;
-    left: -8px;
-    width: 100%;
-    padding-right: 32px;
-    display: block;
-    object-fit: cover;
-    transform: rotate(-4deg);
-    opacity: 0;
-    transition: opacity 0.3s ease, transform 0.3s ease;
-    z-index: 2;
-    pointer-events: none;
-  }
-  .about-photo:hover img.hover-photo {
-    opacity: 1;
-    transform: rotate(-3deg);
-  }
-  /* placeholder when no image */
-  .about-photo-placeholder {
-    width: 100%; aspect-ratio: 3/4;
-    background: #f0f0f0;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .about-photo-placeholder span {
-    font-size: 11px; color: var(--gray); letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-  .about-label {
-    grid-column: 2 / 3;
-    padding: 24px 32px;
-    font-size: 12px; color: var(--gray);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
-  .about-text {
-    grid-column: 3 / 4;
-    font-size: 14px; line-height: 1.75; color: var(--black);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    padding: 24px 0;
-  }
-  .about-text p + p { margin-top: 16px; }
-
-  /* ── INFO ROWS ── */
-  .info-section {
-    display: grid;
-    grid-template-columns: 1fr 260px 1fr;
-    gap: 0;
-    padding: 0;
-    align-items: start;
-    margin: 0 32px;
-  }
-  .info-empty {
-    grid-column: 1 / 2;
-  }
-  .info-label {
-    grid-column: 2 / 3;
-    font-size: 12px; color: var(--gray);
-    padding: 40px 32px;
-    padding-top: 40px;
-    border-bottom: 1px solid var(--line);
-    align-self: stretch;
-  }
-  .info-content {
-    grid-column: 3 / 4;
-    padding: 40px 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  /* ── ACCORDION ── */
-  .exp-item { margin-bottom: 24px; cursor: pointer; }
-  .exp-item:last-child { margin-bottom: 0; }
-  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; }
-  .exp-arrow {
-    font-size: 11px; color: var(--gray);
-    transition: transform 0.3s;
-    margin-top: 2px; flex-shrink: 0;
-  }
-  .exp-item.open .exp-arrow { transform: rotate(180deg); }
-  .exp-details {
-    max-height: 0; overflow: hidden;
-    transition: max-height 0.4s ease, padding 0.3s ease;
-  }
-  .exp-item.open .exp-details { max-height: 300px; }
-  .exp-details ul {
-    list-style: none;
-    padding-top: 12px;
-  }
-  .exp-details ul li {
-    font-size: 13px; color: var(--gray);
-    line-height: 1.6;
-    padding-left: 16px;
-    position: relative;
-    margin-bottom: 8px;
-  }
-  .exp-details ul li::before {
-    content: '—';
-    position: absolute; left: 0;
-    color: var(--line);
-  }
-  .exp-company {
-    font-size: 14px; font-weight: 400; color: var(--black);
-  }
-  .exp-company .location { color: var(--gray); font-style: italic; }
-  .exp-role { font-size: 14px; color: var(--black); }
-  .exp-year { font-size: 13px; color: var(--gray); }
-
-  /* Education */
-  .edu-item { margin-bottom: 20px; }
-  .edu-item:last-child { margin-bottom: 0; }
-  .edu-school { font-size: 14px; color: var(--black); }
-  .edu-school .location { color: var(--gray); font-style: italic; }
-  .edu-degree { font-size: 14px; color: var(--black); }
-  .edu-year { font-size: 13px; color: var(--gray); }
-  .edu-note { font-size: 13px; color: var(--gray); }
-
-  /* Skills / Software */
-  .skills-list {
-    font-size: 14px; color: var(--black);
-    line-height: 1.9;
-  }
-  .skills-list .group { margin-bottom: 16px; }
-  .skills-list .group-title { color: var(--gray); }
-  .skills-list .item::before { content: '— '; color: var(--gray); }
-
-  /* Languages */
-  .lang-item { margin-bottom: 8px; }
-  .lang-name { font-size: 14px; color: var(--black); }
-  .lang-level { font-size: 13px; color: var(--gray); }
-
-  /* Works */
-  #works {
-    padding: 40px 32px;
-  }
-  .works-header {
-    display: grid;
-    grid-template-columns: 260px 1fr;
-    margin-bottom: 40px;
-  }
-  .works-label { font-size: 12px; color: var(--gray); }
-  
-  .work-row {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: baseline;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--line);
-    cursor: default;
-    transition: opacity 0.2s;
-  }
-  .work-row:hover { opacity: 0.5; }
-  .work-cat {
-    font-size: 11px; color: var(--gray);
-    text-transform: uppercase; letter-spacing: 0.06em;
-    margin-bottom: 4px;
-  }
-  .work-title {
-    font-size: 22px; font-weight: 400;
-    letter-spacing: -0.01em; color: var(--black);
-  }
-  .work-right {
-    font-size: 12px; color: var(--gray);
-    text-align: right;
-  }
-
-  /* ── CONTACT ── */
-  #contact {
-    display: grid;
-    grid-template-columns: 1fr 260px 1fr;
-    margin: 0 32px;
-    padding: 80px 0 100px;
-  }
-  .contact-inner {
-    grid-column: 2 / 4;
-    padding-left: 32px;
-  }
-  .contact-get {
-    font-size: clamp(28px, 4vw, 48px);
-    font-weight: 400; letter-spacing: -0.02em;
-    color: var(--black); margin-bottom: 4px;
-  }
-  .contact-email {
-    font-size: clamp(28px, 4vw, 48px);
-    font-weight: 400; letter-spacing: -0.02em;
-    color: var(--black); text-decoration: none;
-    transition: color 0.3s ease;
-  }
-  .contact-email:hover { color: var(--gray); }
-  .contact-links {
-    display: flex; gap: 32px; margin-top: 48px;
-    flex-wrap: wrap;
-  }
-  .contact-links a {
-    font-size: 13px; color: var(--gray);
-    text-decoration: none;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 2px;
-    transition: color 0.2s, border-color 0.2s;
-  }
-  .contact-links a:hover { color: var(--black); border-color: var(--black); }
-
-  /* ── FOOTER ── */
-  footer {
-    padding: 20px 32px;
-    display: flex; justify-content: space-between;
-    font-size: 11px; color: var(--gray);
-    letter-spacing: 0.02em;
-  }
-
-  /* ── MOBILE ── */
-  @media (max-width: 680px) {
-    nav { padding: 16px 20px; }
-    .nav-links { gap: 20px; }
-    #hero { padding: 120px 20px 60px; }
-    .divider { margin: 0 20px; }
-    #about {
-      grid-template-columns: 1fr;
-      margin: 0 20px;
-    }
-    .about-photo { grid-column: 1; }
-    .about-label {
-      grid-column: 1; padding: 20px 0;
-      border-bottom: none;
-    }
-    .about-text { grid-column: 1; padding: 0 0 24px; border-top: none; }
-    .info-section { grid-template-columns: 1fr; padding: 32px 0; gap: 12px; margin: 0 20px; }
-    .info-empty { display: none; }
-    .info-label { grid-column: 1; padding: 0 0 8px; }
-    .info-content { grid-column: 1; }
-    #works { padding: 32px 20px; }
-    .works-header { grid-template-columns: 1fr; margin-bottom: 0; }
-    .work-title { font-size: 18px; }
-    #contact { display: block; padding: 60px 20px 80px; margin: 0; }
-    footer { padding: 16px 20px; flex-direction: column; gap: 4px; }
-  }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<nav id="nav">
-  <!-- Il logo ora è un semplice testo, non un link -->
-  <a href="index.html" class="nav-logo">beatrice buratti</a> 
+<nav>
+  <a href="index.html" class="nav-logo">beatrice buratti</a>
   <ul class="nav-links">
-    <li><a href="index.html">Selected Works</a></li>
-    <li><a href="about.html" style="font-weight:500;">About Me</a></li>
+    <li><a href="index.html#works">Selected Works</a></li>
+    <li><a href="about.html" aria-current="page">About Me</a></li>
   </ul>
 </nav>
 
-<section id="hero">
-  <h1 class="hero-headline">
-    Hi, my name is Beatrice Buratti and I'm a multidisciplinary designer based in Milan,
-    focused on graphic design and communication.
-    <span class="muted">Driven by curiosity and
-    inspired by art, culture, and everyday life.</span>
-  </h1>
+<header class="band about-band">
+    <div class="portrait">
+      <img src="profilo.png" width="1100" height="1100" alt="Portrait of Beatrice Buratti">
+      <img class="hover-photo" src="profilo-hover.png" width="1100" height="1100" alt="">
+    </div>
+    <div>
+      <h1>A little more about me</h1>
+      <p class="role">Communications &amp; Visual Designer</p>
+    </div>
+</header>
+
+<main class="cv">
+<section>
+  <h2>About me</h2>
+  <p class="lead">I’m a communications and visual designer with a strong focus on social media, video and storytelling, working on creative projects end to end across print and digital.</p>
+  <p class="aside">After university I handled social media and events for a non-profit in Milan, and today, as a Schuman Trainee at the European Parliament, I turn institutional messages into clear visuals for citizens in 24 languages. My Erasmus semester in Vienna showed me how much people grow when they live among other cultures. I want to work where communication brings people together, across cultures and borders.</p>
+  <p class="aside">Outside work, you'll find me visiting museums, taking photos, spotting dogs on the streets (99% accuracy on race detector), tasting new foods with my lovely boyfriend, designing silly graphics for birthdays, yapping with my friends, and spending an absurd amount of time and money on my curly hair routine.</p>
 </section>
 
-<div id="about">
- <div class="about-photo">
-  <img class="main-photo" src="profilo.png" alt="Beatrice Buratti">
-  <img class="hover-photo" src="profilo-hover.png" alt="Beatrice Buratti">
-</div>
-  <div class="about-label">About me:</div>
-  <div class="about-text">
-    <p>Born in 2001 in Rome, I studied at Politecnico di Milano, earning a Bachelor's Degree in Industrial Product Design in 2023. I later completed my Master's Degree in Interior and Spatial Design in March 2026, enriched by a semester abroad at Die Angewandte in Vienna.</p>
-    <p>My background is multidisciplinary, with experience across graphic design and communication. I have worked in a design studio and a non-profit organisation, where I managed editorial plans, social media, printed materials, and events. Working across these varied environments has trained me to meet tight deadlines, adapt quickly, and maintain visual quality across different formats and audiences.</p>
-    <p>Outside work, you'll find me visiting museums, taking photos, spotting dogs on the streets (99% accuracy on race detector), tasting new foods with my lovely boyfriend, designing silly graphics for birthdays, yapping with my friends, and spending an absurd amount of time and money on my curly hair routine.</p>
-  </div>
-</div>
+<section>
+  <h2>What I can bring</h2>
+  <ol class="bring">
+    <li>
+      <span class="num">01</span>
+      <div>
+        <h3>Social media content</h3>
+        <p>Editorial plans, carousels, reels and GIFs for Instagram and Facebook.</p>
+        <p class="see"><a href="pr-digital.html">PR &amp; Digital Communication</a>, <a href="working.html">Working in a Design Studio</a></p>
+      </div>
+    </li>
+    <li>
+      <span class="num">02</span>
+      <div>
+        <h3>Visual communication</h3>
+        <p>Leaflets, flyers, posters and billboards, and editorial layouts.</p>
+        <p class="see"><a href="spazio.html">Designed Space, Lived Space</a>, <a href="val.html">VAL: Travel, Share, Live</a></p>
+      </div>
+    </li>
+    <li>
+      <span class="num">03</span>
+      <div>
+        <h3>Storytelling and copywriting</h3>
+        <p>Newsletters, news articles and copy that keep one cohesive brand voice.</p>
+        <p class="see"><a href="pr-digital.html">PR &amp; Digital Communication</a></p>
+      </div>
+    </li>
+    <li>
+      <span class="num">04</span>
+      <div>
+        <h3>Events and exhibitions</h3>
+        <p>Events run and covered on site, and spatial layouts for exhibitions.</p>
+        <p class="see"><a href="courage.html">Courage is Trespass</a>, <a href="sound-of-sea.html">Sound of Sea</a></p>
+      </div>
+    </li>
+  </ol>
+</section>
 
-<div class="info-section">
-  <div class="info-empty"></div>
-  <div class="info-label">Experience:</div>
-  <div class="info-content">
-    <div class="exp-item" onclick="toggleExp(this)">
-      <div class="exp-header">
-        <div>
-          <div class="exp-company">Giacimenti Urbani, <span class="location">Milan, Italy</span></div>
-          <div class="exp-role">Communications and Events Assistant</div>
-          <div class="exp-year">May 2026 – Present</div>
-        </div>
-        <span class="exp-arrow">▾</span>
-      </div>
-      <div class="exp-details">
-        <ul>
-          <li>Manage the association's digital presence across Facebook and Instagram, from content creation, to copywriting, and comprehensive digital communication strategies, actively contributing to the digital transformation of the non-profit organization.</li>
-          <li>Curate and update the official website (in WordPress) by publishing event articles and news.</li>
-          <li>Assist in public relations and event coordination, with a strong focus on promoting environmental sustainability and resource waste reduction.</li>
-        </ul>
-      </div>
+<section>
+  <h2>Work experience</h2>
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Junior Graphic Designer – Schuman Trainee <em>European Parliament • Brussels, Belgium</em></h3>
+      <span class="dates">10/2026 – Present</span>
     </div>
-    <div class="exp-item" onclick="toggleExp(this)">
-      <div class="exp-header">
-        <div>
-          <div class="exp-company">Stefano Boeri Interiors, <span class="location">Milan, Italy</span></div>
-          <div class="exp-role">Communication Design Intern</div>
-          <div class="exp-year">Oct 2025 – Dec 2025</div>
-        </div>
-        <span class="exp-arrow">▾</span>
-      </div>
-      <div class="exp-details">
-        <ul>
-          <li>Managed the production of digital content for the studio's Instagram account, designing a 4-month editorial plan to promote both new and archive architectural projects.</li>
-          <li>Designed static graphics, reels, and GIFs (using Adobe InDesign, Illustrator, Photoshop, Premiere Pro), successfully translating complex design concepts into an accessible and effective visual narrative.</li>
-          <li>Curated and updated the studio's professional portfolio and official website by selecting representative visuals and editing the accompanying copy, ensuring a cohesive narrative.</li>
-          <li>Operated with a high level of autonomy to support the Communication Manager, proactively interfacing with multidisciplinary studio teams to coordinate deliverables, ensure cohesive communication strategies, and meet strategic goals.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="exp-item" onclick="toggleExp(this)">
-      <div class="exp-header">
-        <div>
-          <div class="exp-company">Barbara De Ponti, <span class="location">Milan, Italy</span></div>
-          <div class="exp-role">Creative Assistant</div>
-          <div class="exp-year">Mar 2023 – Jun 2023</div>
-        </div>
-        <span class="exp-arrow">▾</span>
-      </div>
-      <div class="exp-details">
-        <ul>
-          <li>Co-designed a site-specific installation Clay Time Code at Volvo Studio Milano (May–September 2023), curating the spatial layout, producing original pop-style wall graphics (Illustrator and Photoshop), and co-writing artwork and concept texts for the exhibition.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="exp-item" onclick="toggleExp(this)">
-      <div class="exp-header">
-        <div>
-          <div class="exp-company">Student Association, <span class="location">Rome, Italy</span></div>
-          <div class="exp-role">Social Media Manager & Event Coordinator</div>
-          <div class="exp-year">Jan 2018 – Jun 2020</div>
-        </div>
-        <span class="exp-arrow">▾</span>
-      </div>
-      <div class="exp-details">
-        <ul>
-          <li>Managed the association (XMigliorare Righi) Instagram presence, producing over 100 posts, including static graphics, video reels, and photographic recaps of cultural and social events, to increase student engagement and define a consistent visual identity.</li>
-          <li>Led the end-to-end planning and execution of cultural and social events as an elected Student Representative, managing logistics and team coordination.</li>
-        </ul>
-      </div>
-    </div>
+    <ul>
+      <li>Design visuals for the Concept and Design Unit, from social media assets to leaflets, flyers and large billboards.</li>
+      <li>Work with copywriters on visuals for the general public, versioning designs in 24 languages under tight deadlines.</li>
+      <li>Handle three or four projects at a time with a good degree of autonomy, from concept to final assets.</li>
+      <li>Apply a hands-on approach to institutional brand identity, balancing creativity with brand compliance.</li>
+    </ul>
   </div>
-</div>
-
-<div class="info-section">
-  <div class="info-empty"></div>
-  <div class="info-label">Education:</div>
-  <div class="info-content">
-    <div class="exp-item" onclick="toggleExp(this)">
-      <div class="exp-header">
-        <div>
-          <div class="edu-school">Politecnico di Milano, <span class="location">Milan, Italy</span></div>
-          <div class="edu-degree">MSc in Interior and Spatial Design cum laude</div>
-          <div class="edu-year">2023 – 2026</div>
-        </div>
-        <span class="exp-arrow">▾</span>
-      </div>
-      <div class="exp-details">
-        <ul>
-          <li>Developed a strong user-centered approach through studio-based project work, focusing on the relationship between environments and user experience, from preliminary research to concept development.</li>
-          <li>Applied visual communication and narrative strategies across projects, developing the ability to translate complex concepts into engaging print and digital multimedia materials, including editorial layouts, presentations, posters, and videos.</li>
-          <li>Thesis "Designed space, lived space": investigated how perceptual and participatory experience shapes public space design.</li>
-          <li>Final grade: 110/110 cum laude | Level in EQF: 7</li>
-        </ul>
-      </div>
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Communications and Events Assistant <em>Giacimenti Urbani, non-profit • Milan, Italy</em></h3>
+      <span class="dates">05/2026 – 09/2026</span>
     </div>
-    <div class="exp-item" onclick="toggleExp(this)">
-      <div class="exp-header">
-        <div>
-          <div class="edu-school">Universität für angewandte Kunst, <span class="location">Vienna, Austria</span></div>
-          <div class="edu-degree">Erasmus+ Programme</div>
-          <div class="edu-year">2025</div>
-        </div>
-        <span class="exp-arrow">▾</span>
-      </div>
-      <div class="exp-details">
-        <ul>
-          <li>Erasmus+ Exchange semester at the University of Applied Arts in Vienna (Austria), improved teamwork and adaptability in a multilingual, internationally diverse environment.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="exp-item" onclick="toggleExp(this)">
-      <div class="exp-header">
-        <div>
-          <div class="edu-school">Politecnico di Milano, <span class="location">Milan, Italy</span></div>
-          <div class="edu-degree">BSc in Industrial Product Design</div>
-          <div class="edu-year">2020 – 2023</div>
-        </div>
-        <span class="exp-arrow">▾</span>
-      </div>
-      <div class="exp-details">
-        <ul>
-          <li>Built a comprehensive foundation in industrial and product design, acquiring core design thinking skills and a strong methodological approach through hands-on project work.</li>
-          <li>Managed design solutions from concept to prototyping, focusing on technical representation and visual identity. Integrated environmental sustainability and user-centered approaches to address contemporary social and environmental challenges.</li>
-          <li>Thesis "Living in a Suitcase: furniture for modern nomads": developed a multifunctional seating system that responds to dynamic lifestyles, redefining rigid domestic spaces through flexibility.</li>
-          <li>Level in EQF: 6</li>
-        </ul>
-      </div>
-    </div>
+    <ul>
+      <li>Led Facebook and Instagram strategy for a younger audience, with carousels and reels, doubling followers in six weeks.</li>
+      <li>Designed posters, flyers and social assets in Canva to promote events, which saw attendance triple.</li>
+      <li>Ran events on site independently, covering them with photos and videos.</li>
+      <li>Supported the association’s external relations and managed its contacts.</li>
+      <li>Wrote the Mailchimp newsletter and news articles for the WordPress website.</li>
+    </ul>
   </div>
-</div>
-
-<div class="info-section">
-  <div class="info-empty"></div>
-  <div class="info-label">Languages:</div>
-  <div class="info-content">
-    <div class="lang-item">
-      <div class="lang-name">Italian</div>
-      <div class="lang-level">Native</div>
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Communication Design Intern <em>Stefano Boeri Interiors • Milan, Italy</em></h3>
+      <span class="dates">10/2025 – 12/2025</span>
     </div>
-    <div class="lang-item">
-      <div class="lang-name">English</div>
-      <div class="lang-level">Fluent — TOEIC C1</div>
-    </div>
-  </div>
-</div>
-
-<div class="info-section">
-  <div class="info-empty"></div>
-  <div class="info-label">Software:</div>
-  <div class="info-content">
-    <div class="skills-list">
-      <div class="group">
-        <div class="group-title">Adobe Creative Suite</div>
-        <div class="item">Illustrator</div>
-        <div class="item">InDesign</div>
-        <div class="item">Photoshop</div>
-        <div class="item">Premiere Pro</div>
-      </div>
-      <div class="group">
-        <div class="group-title">Other</div>
-        <div class="item">Figma</div>
-        <div class="item">Canva Pro</div>
-        <div class="item">WordPress</div>
-        <div class="item">Microsoft Office</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<section id="contact">
-  <div class="contact-inner">
-    <p style="font-size:22px;color:#0d0d0d;margin-bottom:16px;">Curious about more? <a href="https://drive.google.com/file/d/1CQqRq7oi-VdsY9_xbzzp5Zqebjb7OqvF/view?usp=sharing" target="_blank" style="color:#0d0d0d;text-decoration:underline;text-underline-offset:3px;transition:color 0.2s;" onmouseover="this.style.color='#999'" onmouseout="this.style.color='#0d0d0d'">Download my Europass CV</a></p>
-    <div style="font-size:22px;color:#0d0d0d;margin-bottom:12px;">Let's get in touch: <a href="mailto:beatrice.buratti.design@gmail.com" style="color:#0d0d0d;text-decoration:underline;text-underline-offset:3px;transition:color 0.3s ease;" onmouseover="this.style.color='#999'" onmouseout="this.style.color='#0d0d0d'">beatrice.buratti.design@gmail.com</a></div>
-    <div style="font-size:22px;color:#0d0d0d;">You can find me on <a href="https://www.linkedin.com/in/beatrice-buratti-a484a8244/" target="_blank" style="color:#0d0d0d;text-decoration:underline;text-underline-offset:3px;transition:color 0.3s ease;" onmouseover="this.style.color='#999'" onmouseout="this.style.color='#0d0d0d'">LinkedIn</a></div>
+    <ul>
+      <li>Designed a 4-month editorial plan for the studio’s Instagram, producing static graphics, reels and GIFs with Adobe Suite.</li>
+      <li>Curated and updated the studio’s portfolio and website, selecting visuals and editing copy to keep a cohesive brand voice.</li>
+      <li>Worked independently alongside the Communication Manager, coordinating with multidisciplinary teams.</li>
+    </ul>
   </div>
 </section>
 
-<!-- Back to top -->
-<div style="padding: 0 32px 40px;">
-  <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" style="display:inline-flex;align-items:center;gap:8px;font-size:22px;color:#0d0d0d;text-decoration:none;transition:color 0.3s ease;" onmouseover="this.style.color='#999';" onmouseout="this.style.color='#0d0d0d';">
-    <svg width="18" height="18" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 10V2M6 2L2 6M6 2L10 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Back to top
-  </a>
-</div>
+<section>
+  <h2>Other experience</h2>
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Communication Coordinator <em>Schuman Trainees’ Committee • Brussels, Belgium</em></h3>
+      <span class="dates">10/2026 – Present</span>
+    </div>
+    <ul>
+      <li>Elected by fellow trainees. Coordinate a team of 10 on the weekly newsletter, Instagram and mailbox for 300+ trainees.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Erasmus+ Exchange <em>Die Angewandte • Vienna, Austria</em></h3>
+      <span class="dates">02/2025 – 06/2025</span>
+    </div>
+    <ul>
+      <li>Curatorial practice, exhibition design and contemporary art in a multicultural environment.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="entry-head">
+      <h3>BSI International Charrette <em>George Brown College • Toronto, Canada</em></h3>
+      <span class="dates">02/2024</span>
+    </div>
+    <ul>
+      <li>Selected to take part in the international workshop, researching food insecurity with local students.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Creative Assistant <em>Volvo Studio • Milan, Italy</em></h3>
+      <span class="dates">03/2023 – 06/2023</span>
+    </div>
+    <ul>
+      <li>Co-curated “Clay Time Code”, a site-specific art exhibition of an artist’s work: spatial layout, graphics and texts.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Master’s Degree in Interior and Spatial Design <em>Politecnico di Milano • Milan, Italy</em></h3>
+      <span class="dates">09/2023 – 03/2026</span>
+    </div>
+    <ul>
+      <li>Applied visual communication and storytelling across studio projects, from editorial layouts to presentations and videos.</li>
+      <li>Thesis “Designed space, lived space” on how people experience public space. Final grade: 110/110 cum laude.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="entry-head">
+      <h3>Bachelor’s Degree in Industrial Product Design <em>Politecnico di Milano • Milan, Italy</em></h3>
+      <span class="dates">09/2020 – 09/2023</span>
+    </div>
+  </div>
+</section>
+
+<section class="lists">
+  <div>
+    <h2>Languages</h2>
+    <ul>
+      <li><strong>Italian</strong></li>
+      <li>Native</li>
+      <li><strong>English</strong></li>
+      <li>Fluent, C1 (TOEIC)</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Digital skills</h2>
+    <ul>
+      <li>Adobe Photoshop, Illustrator, InDesign, Premiere Pro</li>
+      <li>Canva • CapCut</li>
+      <li>WordPress • Mailchimp</li>
+      <li>Word • Excel • PowerPoint</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Technical skills</h2>
+    <ul>
+      <li>Social media content</li>
+      <li>Photo and video editing</li>
+      <li>Visual communication</li>
+      <li>Storytelling • Copywriting</li>
+      <li>Event coordination</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Soft skills</h2>
+    <ul>
+      <li>Organisation</li>
+      <li>Reliability</li>
+      <li>Teamwork</li>
+      <li>Adaptability</li>
+      <li>Public speaking</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<section class="contact" id="contact">
+  <h2>Let's get in touch</h2>
+  <ul>
+    <li><a href="mailto:beatrice.buratti.design@gmail.com">beatrice.buratti.design@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/beatrice-buratti-a484a8244/" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="https://drive.google.com/file/d/1CQqRq7oi-VdsY9_xbzzp5Zqebjb7OqvF/view?usp=sharing" target="_blank" rel="noopener">Download my Europass CV</a></li>
+  </ul>
+</section>
 
 <footer>
-  <div>© 2026 Beatrice Buratti</div>
-  <div style="display:flex;gap:24px;">
-    <a href="https://www.linkedin.com/in/beatrice-buratti-a484a8244/" target="_blank" style="color:var(--gray);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0d0d0d'" onmouseout="this.style.color='#999'">LinkedIn</a>
-    <a href="mailto:beatrice.buratti.design@gmail.com" style="color:var(--gray);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0d0d0d'" onmouseout="this.style.color='#999'">beatrice.buratti.design@gmail.com</a>
-    <span style="color:var(--gray);">+39 333 772 4470</span>
-  </div>
-  <div>Design Portfolio</div>
+  <span>© 2026 Beatrice Buratti</span>
+  <span>+39 333 772 4470</span>
+  <a href="#">Back to top</a>
 </footer>
-
-<script>
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 20);
-  });
-
-  function toggleExp(el) {
-    el.classList.toggle('open');
-  }
-</script>
 
 </body>
 </html>
