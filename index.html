@@ -56,6 +56,16 @@
     </div>
   </div>
 </figure>
+<script>
+// The badge swings when the mouse passes over it, or a finger touches it, away from the side it was pushed from
+document.querySelector('.badge').addEventListener('pointerenter', ({ currentTarget, clientX }) => {
+  const hang = currentTarget.querySelector('.hang');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || hang.getAnimations().some(a => a.playState === 'running')) return;
+  const box = currentTarget.getBoundingClientRect();
+  const side = clientX < box.left + box.width / 2 ? -1 : 1;
+  hang.animate([0, 5, -3.6, 2.4, -1.4, 0.6, 0].map(deg => ({ transform: `rotate(${deg * side}deg)`, easing: 'ease-in-out' })), 3000);
+});
+</script>
 
 <section class="teaser wrap">
   <div>
