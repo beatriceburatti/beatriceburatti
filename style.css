@@ -3,7 +3,6 @@
 
 :root {
   --blue: #114da3;        /* accent, from the CV */
-  --blue-light: #6ea0f2;  /* same accent, readable on black */
   --black: #000;
   --white: #fff;
   --gray: #666;
@@ -49,7 +48,7 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .nav-links a, footer a { padding-bottom: 3px; border-bottom: 2px solid transparent; transition: border-color 0.2s; }
 .nav-logo { border-bottom: 2px solid transparent; }
 .nav-links a:hover, .nav-links a[aria-current], .nav-logo[aria-current], footer a:hover, footer a[aria-current] { border-color: var(--blue); }
-footer a:hover, footer a[aria-current] { border-color: var(--blue-light); }
+footer a:hover, footer a[aria-current] { border-color: var(--white); }
 .menu { display: none; }
 
 /* ── HERO ── */
@@ -116,16 +115,13 @@ h2.big { font-size: clamp(40px, 5.2vw, 80px); line-height: 1.02; letter-spacing:
 .more .stop { margin: 0 0.07em 0 0; }
 
 /* ── CLOSING ── */
-.end { background: var(--black); color: var(--white); margin-top: 160px; padding-top: 170px; }
+.end { background: var(--blue); color: var(--white); margin-top: 160px; padding-top: 170px; }
 .end h2 { font-size: clamp(46px, 6.8vw, 104px); line-height: 1; letter-spacing: -0.045em; margin-left: -0.04em; }
-.end h2 span { color: var(--blue-light); }
-.touch { display: flex; align-items: center; gap: 34px; margin-top: 72px; }
-.end .pill { background: var(--blue-light); border-color: var(--blue-light); color: var(--black); }
-.end .pill:hover { background: var(--white); border-color: var(--white); }
-.end .touch .dot { width: 46px; height: 46px; background: var(--blue-light); animation: pulse 2.4s ease-in-out infinite; }
-@keyframes pulse { 50% { transform: scale(0.7); } }
-footer { margin-top: 160px; padding: 24px 0 40px; border-top: 1px solid #333; display: flex; justify-content: space-between; gap: 16px 32px; font-size: 16px; }
-footer > span { color: #b3b3b3; }
+.touch { margin-top: 72px; }
+.end .pill { border-color: var(--white); }
+.end .pill:is(:hover, :focus-visible, :active) { background: var(--white); color: var(--blue); }
+.end a:focus-visible { outline-color: var(--white); }
+footer { margin-top: 160px; padding: 24px 0 40px; border-top: 1px solid rgb(255 255 255 / 0.4); display: flex; justify-content: space-between; gap: 16px 32px; font-size: 16px; }
 footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
 
 /* ── WORKS PAGE ── */
