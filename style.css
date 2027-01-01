@@ -37,9 +37,8 @@ ul, ol { list-style: none; }
   padding: 7px 30px 8px; font-size: 24px; font-weight: 600; letter-spacing: -0.01em;
   transition: background 0.25s, color 0.25s, border-color 0.25s;
 }
-.pill:hover { background: var(--black); color: var(--white); }
-.arrow { flex: none; width: 24px; height: 24px; transition: transform 0.25s; }
-a:hover > .arrow, a:hover .arrow { transform: translate(4px, -4px); }
+a.pill:is(:hover, :focus-visible, :active) { background: var(--blue); border-color: var(--blue); color: var(--white); }
+.arrow { flex: none; width: 24px; height: 24px; transition: transform 0.35s; }
 
 /* ── NAV ── */
 nav { display: flex; justify-content: space-between; align-items: center; padding: 24px var(--pad); position: relative; z-index: 10; }
@@ -113,9 +112,8 @@ h2.big { font-size: clamp(40px, 5.2vw, 80px); line-height: 1.02; letter-spacing:
 .row .arrow { transition: transform 0.35s, opacity 0.3s; }
 .row:is(:hover, :focus-visible, :active) .n { color: transparent; }
 .row:is(:hover, :focus-visible, :active) .n::before { transform: none; }
-.row:is(:hover, :focus-visible, :active) .arrow { transform: rotate(45deg); }
+:is(.row, .work):is(:hover, :focus-visible, :active) .arrow { transform: rotate(45deg); }
 .rows:has(.row:hover) .row:not(:hover) > * { opacity: 0.35; }
-:is(.teaser, .more) .pill:is(:hover, :focus-visible, :active) { background: var(--blue); border-color: var(--blue); color: var(--white); }
 .ink { background: var(--black); }
 .more .stop { margin: 0 0.07em 0 0; }
 
@@ -128,7 +126,7 @@ h2.big { font-size: clamp(40px, 5.2vw, 80px); line-height: 1.02; letter-spacing:
 .top:is(:hover, :focus-visible, :active) { background: var(--white); color: var(--blue); }
 .top:hover svg { transform: translateY(-3px); }
 .end .pill { border-color: var(--white); }
-.end .pill:is(:hover, :focus-visible, :active) { background: var(--white); color: var(--blue); }
+.end a.pill:is(:hover, :focus-visible, :active) { background: var(--white); border-color: var(--white); color: var(--blue); }
 .end a:focus-visible { outline-color: var(--white); }
 footer { margin-top: 160px; padding: 24px 0 40px; border-top: 1px solid rgb(255 255 255 / 0.4); display: flex; justify-content: space-between; gap: 16px 32px; font-size: 16px; }
 footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
@@ -145,6 +143,10 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
 .work-t { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 18px; }
 .work h2 { font-size: 26px; line-height: 1.2; letter-spacing: -0.03em; }
 .work p { font-size: 16px; color: var(--gray); margin-top: 6px; }
+/* button not active yet */
+.soon { text-align: center; }
+.soon .pill { border-color: #b9b9b9; color: var(--gray); cursor: default; }
+.soon p { margin-top: 10px; font-size: 16px; color: var(--gray); }
 .after { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 88px; }
 
 /* ── ABOUT PAGE ── */
@@ -218,9 +220,11 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
   .strip-m { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; height: min(580px, 145vw); overflow: hidden; margin-top: 88px; }
   .col { animation: rise 36s linear infinite; height: max-content; }
   .col + .col { animation-direction: reverse; }
-  .strip-m img { width: 100%; height: auto; aspect-ratio: 4/3; margin-bottom: 10px; }
+  .strip-m img { width: 100%; height: auto; margin-bottom: 10px; }
+  /* .tall photos take their shape from width/height in the HTML: an aspect-ratio here leaves them
+     0px high until loaded, and Safari then freezes the column at that first height */
+  .strip-m:not(.tall) img { aspect-ratio: 4/3; }
   .strip-m.tall .col { animation-duration: 48s; }
-  .strip-m.tall img { aspect-ratio: auto; }
   @keyframes rise { to { transform: translateY(-50%); } }
 
   .fields { padding-top: 96px; }
