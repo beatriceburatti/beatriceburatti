@@ -103,6 +103,7 @@ h2.big { font-size: clamp(40px, 5.2vw, 80px); line-height: 1.02; letter-spacing:
 .row .n { font-size: 18px; font-weight: 500; }
 .row h3 { text-wrap: pretty; font-size: 44px; line-height: 1.12; letter-spacing: -0.035em; max-width: 24em; padding-right: 40px; }
 .more { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 40px 0; border-bottom: 1px solid var(--black); font-size: 44px; font-weight: 500; letter-spacing: -0.035em; }
+.more .stop { margin: 0 0.07em 0 0; }
 
 /* ── CLOSING ── */
 .end { background: var(--black); color: var(--white); margin-top: 160px; padding-top: 170px; }
