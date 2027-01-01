@@ -54,7 +54,8 @@ h1, h2, h3 { font-weight: 500; text-wrap: balance; }
 h1 { font-size: clamp(46px, 7.8vw, 120px); line-height: 1.02; letter-spacing: -0.045em; margin-left: -0.04em; }
 .hero { padding-top: 104px; }
 .hero h1 { text-wrap: wrap; }
-.hero h1 .dot { width: 0.5em; height: 0.5em; margin-left: 0.14em; }
+.hero h1 .last { white-space: nowrap; } /* the dot is the full stop: never alone on a line */
+.hero h1 .dot { width: 0.17em; height: 0.17em; margin-left: 0.07em; }
 .sub { display: flex; flex-wrap: wrap; column-gap: 0.3em; font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; margin-top: 36px; }
 .slot { display: block; height: 1.2em; overflow: hidden; font-weight: 600; }
 .slot span { display: block; height: 1.2em; animation: slot 9s infinite cubic-bezier(.7,0,.2,1); }
