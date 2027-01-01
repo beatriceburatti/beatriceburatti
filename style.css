@@ -133,7 +133,8 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
 /* ── WORKS PAGE ── */
 .page-head { padding-top: 84px; }
 .now { padding-top: 120px; }
-.archive { margin-top: 150px; font-size: clamp(28px, 3.65vw, 56px); line-height: 1.1; letter-spacing: -0.035em; text-transform: uppercase; }
+.archive { margin-top: 150px; }
+.archive + .works { margin-top: 28px; }
 /* draft only: boxes standing in for the photos */
 .ph { display: grid; place-items: center; flex: none; width: 450px; height: 300px; margin-right: 16px; background: #dfe5ef; color: var(--gray); font-size: 18px; }
 .works { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 24px; margin-top: 56px; }
@@ -237,6 +238,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
   .page-head { padding-top: 52px; }
   .now { padding-top: 72px; }
   .archive { margin-top: 88px; }
+  .archive + .works { margin-top: 24px; }
   .ph { width: 100%; height: auto; aspect-ratio: 4/3; margin: 0 0 10px; }
   .works { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
   .work h2 { font-size: 23px; }
