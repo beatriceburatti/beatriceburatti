@@ -3,460 +3,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Beatrice Buratti — Selected Works</title>
+<title>Beatrice Buratti — Communications &amp; Visual Designer</title>
+<meta name="description" content="Communications and visual designer based in Brussels, focused on social media, video and storytelling.">
 <meta property="og:title" content="Beatrice Buratti — Design Portfolio">
-<meta property="og:description" content="Multidisciplinary designer based in Milan, focused on graphic design and communication.">
+<meta property="og:description" content="Communications and visual designer based in Brussels, focused on social media, video and storytelling.">
 <meta property="og:image" content="https://beatriceburatti.github.io/beatriceburatti/og-image.png">
 <meta property="og:url" content="https://beatriceburatti.github.io/beatriceburatti/">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --black: #0d0d0d;
-    --white: #ffffff;
-    --gray: #999999;
-    --line: #e0e0e0;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--white);
-    color: var(--black);
-    font-family: 'Inter', sans-serif;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 20px 32px;
-    background: var(--white);
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.3s;
-  }
-  nav.scrolled { border-bottom-color: var(--line); }
-  .nav-logo {
-    font-size: 13px; font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--black); text-decoration: none;
-  }
-  .nav-links { display: flex; gap: 32px; list-style: none; }
-  .nav-links a {
-    font-size: 13px; color: var(--black);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--gray); }
-
-  /* ── HERO ── */
-  #hero {
-    padding: 160px 32px 100px;
-    text-align: center;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-  .hero-headline {
-    font-size: clamp(32px, 5vw, 56px);
-    font-weight: 400;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    color: var(--black);
-  }
-  .hero-headline .muted { color: var(--gray); }
-
-  /* ── DIVIDER ── */
-  .divider { border: none; margin: 0 32px; }
-
-  /* ── ABOUT BLOCK (photo + text) ── */
-  #about {
-    display: grid;
-    grid-template-columns: 260px 1fr 1fr;
-    gap: 0;
-    padding: 64px 32px;
-    align-items: start;
-  }
-  .about-photo {
-    grid-row: 1 / 2;
-  }
-  .about-photo img {
-    width: 100%; display: block;
-    filter: grayscale(20%);
-  }
-  /* placeholder when no image */
-  .about-photo-placeholder {
-    width: 100%; aspect-ratio: 3/4;
-    background: #f0f0f0;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .about-photo-placeholder span {
-    font-size: 11px; color: var(--gray); letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-  .about-label {
-    padding: 0 32px;
-    font-size: 12px; color: var(--gray);
-  }
-  .about-text {
-    font-size: 14px; line-height: 1.75; color: var(--black);
-  }
-  .about-text p + p { margin-top: 16px; }
-
-  /* ── INFO ROWS ── */
-  .info-section {
-    display: grid;
-    grid-template-columns: 260px 1fr;
-    gap: 0;
-    padding: 40px 32px;
-    align-items: start;
-  }
-  .info-section-label {
-    font-size: 12px; color: var(--gray);
-    padding-right: 32px;
-    padding-top: 2px;
-  }
-
-  /* Experience */
-  .exp-item { margin-bottom: 24px; }
-  .exp-item:last-child { margin-bottom: 0; }
-  .exp-company {
-    font-size: 14px; font-weight: 400; color: var(--black);
-  }
-  .exp-company .location { color: var(--gray); font-style: italic; }
-  .exp-role { font-size: 14px; color: var(--black); }
-  .exp-year { font-size: 13px; color: var(--gray); }
-
-  /* Education */
-  .edu-item { margin-bottom: 20px; }
-  .edu-item:last-child { margin-bottom: 0; }
-  .edu-school { font-size: 14px; color: var(--black); }
-  .edu-school .location { color: var(--gray); font-style: italic; }
-  .edu-degree { font-size: 14px; color: var(--black); }
-  .edu-year { font-size: 13px; color: var(--gray); }
-  .edu-note { font-size: 13px; color: var(--gray); }
-
-  /* Skills / Software */
-  .skills-list {
-    font-size: 14px; color: var(--black);
-    line-height: 1.9;
-  }
-  .skills-list .group { margin-bottom: 16px; }
-  .skills-list .group-title { color: var(--gray); }
-  .skills-list .item::before { content: '— '; color: var(--gray); }
-
-  /* Languages */
-  .lang-item { margin-bottom: 8px; }
-  .lang-name { font-size: 14px; color: var(--black); }
-  .lang-level { font-size: 13px; color: var(--gray); }
-
-  /* Works */
-  #works {
-    padding: 40px 32px;
-  }
-  .works-header {
-    display: grid;
-    grid-template-columns: 260px 1fr;
-    margin-bottom: 40px;
-  }
-  .works-label { font-size: 12px; color: var(--gray); }
-  
-  .work-row {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: baseline;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--line);
-    cursor: default;
-    transition: opacity 0.2s;
-  }
-  .work-row:hover { opacity: 0.5; }
-  
-  .work-cat {
-    font-size: 11px; color: var(--gray);
-    text-transform: uppercase; letter-spacing: 0.06em;
-    margin-bottom: 4px;
-  }
-  .work-title {
-    font-size: 22px; font-weight: 400;
-    letter-spacing: -0.01em; color: var(--black);
-  }
-  .work-right {
-    font-size: 12px; color: var(--gray);
-    text-align: right;
-  }
-
-  /* ── CONTACT ── */
-  #contact {
-    padding: 80px 32px 100px;
-  }
-  .contact-get {
-    font-size: clamp(28px, 4vw, 48px);
-    font-weight: 400; letter-spacing: -0.02em;
-    color: var(--black); margin-bottom: 4px;
-  }
-  .contact-email {
-    font-size: clamp(28px, 4vw, 48px);
-    font-weight: 400; letter-spacing: -0.02em;
-    color: var(--black); text-decoration: none;
-    transition: color 0.3s ease;
-  }
-  .contact-email:hover { color: var(--gray); }
-  .contact-links {
-    display: flex; gap: 32px; margin-top: 48px;
-    flex-wrap: wrap;
-  }
-  .contact-links a {
-    font-size: 13px; color: var(--gray);
-    text-decoration: none;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 2px;
-    transition: color 0.2s, border-color 0.2s;
-  }
-  .contact-links a:hover { color: var(--black); border-color: var(--black); }
-
-  /* ── FOOTER ── */
-  footer {
-    padding: 20px 32px;
-    display: flex; justify-content: space-between;
-    font-size: 11px; color: var(--gray);
-    letter-spacing: 0.02em;
-  }
-
-  /* ── MOBILE ── */
-  @media (max-width: 680px) {
-    nav { padding: 16px 20px; }
-    .nav-links { gap: 20px; }
-    #hero { padding: 120px 20px 60px; }
-    .divider { margin: 0 20px; }
-    #about {
-      grid-template-columns: 1fr;
-      padding: 40px 20px; gap: 24px;
-    }
-    .about-label { padding: 0; }
-    .info-section { grid-template-columns: 1fr; padding: 32px 20px; gap: 12px; }
-    .info-section-label { padding-bottom: 8px; }
-    #works { padding: 32px 20px; }
-    .works-header { grid-template-columns: 1fr; margin-bottom: 0; }
-    .work-title { font-size: 18px; }
-    #contact { padding: 60px 20px 80px; }
-    footer { padding: 16px 20px; flex-direction: column; gap: 4px; }
-    .works-intro { padding: 120px 20px 32px; }
-    .works-label-bar { margin: 0 20px; padding: 20px 0 12px; }
-    .proj-top { grid-template-columns: 1fr !important; }
-  }
-
-  /* ── WORKS HEADER INTRO ── */
-  .works-intro {
-    padding: 140px 32px 48px;
-  }
-  .works-intro-left {
-    font-size: 28px;
-    line-height: 1.4;
-    color: var(--black);
-    max-width: 640px;
-  }
-  .works-intro-left strong {
-    color: var(--black);
-    font-weight: 500;
-  }
-  .works-intro-left a {
-    color: var(--black);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    transition: color 0.2s;
-  }
-  .works-intro-left a:hover { color: var(--gray); }
-
-  .works-label-bar {
-    display: flex;
-    justify-content: flex-end;
-    align-items: baseline;
-    padding: 0 32px 32px;
-    margin: 0 32px;
-  }
-  .works-label-bar .label { color: var(--black); font-weight: 500; font-size: 28px; line-height: 1.4; }
-  .works-label-bar .years { color: var(--gray); font-size: 28px; line-height: 1.4; margin-left: 8px; }
-
-  /* ── STILE PER I PLACEHOLDER DELLE IMMAGINI CON EFFETTI ORIGINALI ── */
-  .work-card-img,
-  .proj-img {
-    position: relative;
-    overflow: hidden;
-    background: #f4f3ef;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  
-  .proj-img img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.5s ease;
-  }
-  .proj-wrap:hover .proj-img img { transform: scale(1.05); }
-
-  .work-card-img span,
-  .proj-img span {
-    font-size: 11px;
-    color: var(--gray);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    z-index: 1;
-    transition: transform 0.5s ease;
-  }
-
-  .work-card:hover .work-card-img span,
-  .proj-wrap:hover .proj-img span { 
-    transform: scale(1.06); 
-  }
-
-  .work-card-img::after,
-  .proj-img::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,0);
-    transition: background 0.35s ease;
-    pointer-events: none;
-    z-index: 2;
-  }
-  .work-card:hover .work-card-img::after { background: rgba(0,0,0,0.25); }
-  .proj-wrap { cursor: default; }
-  .proj-wrap:hover .proj-img::after { background: rgba(0,0,0,0.25); }
-  .proj-info { padding: 10px 0 4px; }
-  .proj-title { font-size: 14px; color: var(--black); }
-  .proj-cat { font-size: 12px; color: var(--gray); margin-top: 2px; }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="site.js" defer></script>
 </head>
 <body>
 
-<nav id="nav">
-  <!-- Il logo ora è un semplice testo, non un link -->
-  <a href="index.html" class="nav-logo">beatrice buratti</a> 
-  <ul class="nav-links">
-    <li><a href="index.html">Selected Works</a></li>
-    <li><a href="about.html" style="font-weight:500;">About Me</a></li>
+<nav aria-label="Main">
+  <a href="index.html" class="nav-logo" aria-current="page">Beatrice Buratti</a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">
+    <svg width="26" height="18" viewBox="0 0 26 18" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 1h26M0 9h26M0 17h26"/></svg>
+  </button>
+  <ul class="nav-links" id="links">
+    <li><a href="works.html">Works</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="#contact">Contacts</a></li>
   </ul>
 </nav>
 
-<!-- Works Intro -->
-<div class="works-intro">
-  <div class="works-intro-left">
-    Hi! My name is Beatrice and I'm a <strong>multidisciplinary designer</strong> based in Milan.
-  </div>
+<main>
+<header class="hero wrap">
+  <h1>Hi! I’m Beatrice, communications &amp; <span class="hl">visual</span> designer<span class="dot" aria-hidden="true"></span></h1>
+  <p class="sub">and this is my portfolio of <span class="slot"><span>social media</span><span>video</span><span>storytelling</span><span>print</span><span>social media</span></span></p>
+</header>
+
+<div class="ticker">
+  <div class="track"><ul><li>based in Brussels<span class="dot" aria-hidden="true"></span></li><li>Schuman Trainee<span class="dot" aria-hidden="true"></span></li><li>Concept and Design Unit<span class="dot" aria-hidden="true"></span></li><li>studied in Milan<span class="dot" aria-hidden="true"></span></li><li>semester in Vienna<span class="dot" aria-hidden="true"></span></li></ul><ul aria-hidden="true"><li>based in Brussels<span class="dot" aria-hidden="true"></span></li><li>Schuman Trainee<span class="dot" aria-hidden="true"></span></li><li>Concept and Design Unit<span class="dot" aria-hidden="true"></span></li><li>studied in Milan<span class="dot" aria-hidden="true"></span></li><li>semester in Vienna<span class="dot" aria-hidden="true"></span></li></ul></div>
 </div>
 
-<!-- Selected Works label bar -->
-<div class="works-label-bar">
-  <div style="text-align:right;">
-    <div class="label">Selected Works</div>
-    <div class="years">2023 – 2026</div>
+<section class="teaser wrap">
+  <div>
+    <p class="label">About me</p>
+    <img class="photo" src="beatrice.jpg" width="1085" height="1086" alt="Portrait of Beatrice Buratti in front of a blue European Parliament backdrop">
   </div>
-</div>
-
-<!-- Griglia dei 6 Progetti con Placeholder puliti -->
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px;background:#fff;" class="proj-top">
-  
-  <!-- Progetto 1 -->
-  <div class="proj-wrap" style="cursor:pointer;" onclick="window.location.href='pr-digital.html'">
-    <div class="proj-img" style="aspect-ratio:4/3;">
-      <img src="pr-digital-cover.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-    </div>
-    <div class="proj-info">
-      <div class="proj-title">PR & Digital Communication →</div>
-      <div class="proj-cat">Graphic Design, Content Production, Social Media</div>
+  <div>
+    <h2 class="statement">I’m a designer with a strong focus on <u>social media</u>, <u>video</u> and <u>storytelling</u>, working on creative projects end to end across print and digital.</h2>
+    <div class="teaser-foot up">
+      <div>
+        <p>After university I handled social media and events for a non-profit in Milan. Today, as a Schuman Trainee at the European Parliament, I turn institutional messages into clear visuals for citizens in 24 languages.</p>
+        <p>I want to work where communication brings people together, across cultures and borders.</p>
+      </div>
+      <a class="pill" href="about.html">More about me</a>
     </div>
   </div>
+</section>
 
-  <!-- Progetto 2 -->
-  <div class="proj-wrap" style="cursor:pointer;" onclick="window.location.href='spazio.html'">
-    <div class="proj-img" style="aspect-ratio:4/3;">
-      <img src="spazio-cover.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-    </div>
-    <div class="proj-info">
-      <div class="proj-title">Designed Space, Lived Space →</div>
-      <div class="proj-cat">Theoretical Research, Editorial Design</div>
-    </div>
-  </div>
+<div class="strip" aria-hidden="true"><div class="track"><div><img src="strip/pr-digital-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/spazio-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/courage-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/working-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/val-02.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/sound-of-sea-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/spazio-02.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/courage-03.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/val-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/pr-digital-02.jpg" width="900" height="675" alt="" loading="lazy"></div><div><img src="strip/pr-digital-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/spazio-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/courage-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/working-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/val-02.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/sound-of-sea-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/spazio-02.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/courage-03.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/val-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/pr-digital-02.jpg" width="900" height="675" alt="" loading="lazy"></div></div></div>
+<div class="strip-m wrap" aria-hidden="true"><div class="col"><img src="strip/pr-digital-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/courage-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/val-02.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/spazio-02.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/val-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/pr-digital-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/courage-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/val-02.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/spazio-02.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/val-01.jpg" width="900" height="675" alt="" loading="lazy"></div><div class="col"><img src="strip/spazio-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/working-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/sound-of-sea-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/courage-03.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/pr-digital-02.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/spazio-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/working-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/sound-of-sea-01.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/courage-03.jpg" width="900" height="675" alt="" loading="lazy"><img src="strip/pr-digital-02.jpg" width="900" height="675" alt="" loading="lazy"></div></div>
 
-  <!-- Progetto 3 -->
-  <div class="proj-wrap" style="cursor:pointer;" onclick="window.location.href='working.html'">
-    <div class="proj-img" style="aspect-ratio:4/3;">
-      <img src="working-cover.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-    </div>
-    <div class="proj-info">
-      <div class="proj-title">Working in a Design Studio →</div>
-      <div class="proj-cat">Graphic Design, Content Production, Social Media</div>
-    </div>
-  </div>
-
-  <!-- Progetto 4 -->
-  <div class="proj-wrap" style="cursor:pointer;" onclick="window.location.href='val.html'">
-    <div class="proj-img" style="aspect-ratio:4/3;">
-      <img src="val-cover.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-    </div>
-    <div class="proj-info">
-      <div class="proj-title">VAL: Travel, Share, Live →</div>
-      <div class="proj-cat">Product and service system, Graphic design</div>
-    </div>
-  </div>
-
-  <!-- Progetto 5 -->
-  <div class="proj-wrap" style="cursor:pointer;" onclick="window.location.href='courage.html'">
-    <div class="proj-img" style="aspect-ratio:4/3;">
-      <img src="courage-cover.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-    </div>
-    <div class="proj-info">
-      <div class="proj-title">Courage is Trespass →</div>
-      <div class="proj-cat">Installation Design, Prototyping, Milan Design Week 2025</div>
-    </div>
-  </div>
-
-  <!-- Progetto 6 -->
-  <div class="proj-wrap" style="cursor:pointer;" onclick="window.location.href='sound-of-sea.html'">
-    <div class="proj-img" style="aspect-ratio:4/3;">
-      <img src="sound-of-sea-cover.png" style="width:100%;height:100%;object-fit:cover;display:block;">
-    </div>
-    <div class="proj-info">
-      <div class="proj-title">Sound of Sea →</div>
-      <div class="proj-cat">Installation Design, Ephemeral Design, Prototyping </div>
-    </div>
-  </div>
-
-</div>
-
-<!-- Contact -->
-<div id="contact">
-  <p style="font-size:22px;color:#0d0d0d;margin-bottom:16px;">Curious about more? <a href="https://drive.google.com/file/d/1yUPLbRVYnbou8kP5XpQ_HxMJCx9QpZuK/view?usp=sharing" target="_blank" style="color:#0d0d0d;text-decoration:underline;text-underline-offset:3px;transition:color 0.2s;" onmouseover="this.style.color='#999'" onmouseout="this.style.color='#0d0d0d'">Download my portfolio!</a></p>
-  <div style="font-size:22px;color:#0d0d0d;margin-bottom:12px;">Let's get in touch: <a href="mailto:beatrice.buratti.design@gmail.com" style="color:#0d0d0d;text-decoration:underline;text-underline-offset:3px;transition:color 0.3s ease;" onmouseover="this.style.color='#999'" onmouseout="this.style.color='#0d0d0d'">beatrice.buratti.design@gmail.com</a></div>
-  <div style="font-size:22px;color:#0d0d0d;margin-bottom:48px;">You can find me on <a href="https://www.linkedin.com/in/beatrice-buratti-a484a8244/" target="_blank" style="color:#0d0d0d;text-decoration:underline;text-underline-offset:3px;transition:color 0.3s ease;" onmouseover="this.style.color='#999'" onmouseout="this.style.color='#0d0d0d'">LinkedIn</a></div>
-  <div style="margin-top:80px;display:flex;justify-content:space-between;align-items:center;">
-    <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" style="display:inline-flex;align-items:center;gap:8px;font-size:22px;color:#0d0d0d;text-decoration:none;transition:color 0.3s ease;" onmouseover="this.style.color='#999';" onmouseout="this.style.color='#0d0d0d';">
-      <svg width="18" height="18" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 10V2M6 2L2 6M6 2L10 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Back to top
+<section class="fields wrap">
+  <h2 class="big up">What I love working on</h2>
+  <p class="up">From the first concept to the final assets, on a phone screen, on paper or in a space people can walk into.</p>
+  <div class="rows">
+    <a class="row up" href="pr-digital.html">
+      <span class="n">01</span>
+      <h3>designing <span class="hl">social media</span> content, from editorial plans to reels</h3>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 20 20 4M7 4h13v13"/></svg>
     </a>
-    <span style="font-size:22px;color:#0d0d0d;">Archive: coming soon</span>
+    <a class="row up" href="spazio.html">
+      <span class="n">02</span>
+      <h3>designing <span class="hl">editorial</span> layouts that turn research into stories</h3>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 20 20 4M7 4h13v13"/></svg>
+    </a>
+    <a class="row up" href="courage.html">
+      <span class="n">03</span>
+      <h3>designing <span class="hl">installations</span> people can experience</h3>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 20 20 4M7 4h13v13"/></svg>
+    </a>
+    <div class="more"><span>…and more</span><a class="pill" href="works.html">See all works</a></div>
   </div>
-</div>
+</section>
+</main>
 
-<!-- Footer -->
-<footer>
-  <div>© 2026 Beatrice Buratti</div>
-  <div style="display:flex;gap:24px;">
-    <a href="https://www.linkedin.com/in/beatrice-buratti-a484a8244/" target="_blank" style="color:var(--gray);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0d0d0d'" onmouseout="this.style.color='#999'">LinkedIn</a>
-    <a href="mailto:beatrice.buratti.design@gmail.com" style="color:var(--gray);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0d0d0d'" onmouseout="this.style.color='#999'">beatrice.buratti.design@gmail.com</a>
-    <span style="color:var(--gray);">+39 333 772 4470</span>
+<div class="end wrap" id="contact">
+  <h2>Let’s create<br>something <span>together</span></h2>
+  <div class="touch">
+    <a class="pill" href="mailto:beatrice.buratti.design@gmail.com">Get in touch</a>
+    <span class="dot" aria-hidden="true"></span>
   </div>
-  <div>Design Portfolio</div>
-</footer>
+  <footer>
+    <span>© 2026 Beatrice Buratti &nbsp;-&nbsp; +39 333 772 4470</span>
+    <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="works.html">Works</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="mailto:beatrice.buratti.design@gmail.com">beatrice.buratti.design@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/beatrice-buratti-a484a8244/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </footer>
+</div>
 
 </body>
 </html>
